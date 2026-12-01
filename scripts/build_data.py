@@ -20,7 +20,8 @@ d=d[d['Reporting Entity'].isin(ent)].copy(); d['op']=d['Reporting Entity'].map(e
 d['q']=d.dt.dt.to_period('Q')
 for (op,q),c in d.groupby(['op','q']).size().items():
     note='NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles.'
-    if str(q)=='2026Q3': note+=' Latest quarter likely incomplete (reporting lag; file through Sep 2026).'
+    if str(q)=='2026Q4': note+=' Latest quarter incomplete (NHTSA SGO 16 Nov 2026 release: reports received through 15 Oct 2026).'
+    elif str(q)=='2026Q3': note+=' Updated with the 16 Nov 2026 SGO release (reports received through 15 Oct 2026); later-arriving reports may still be added.'
     add(q.end_time.strftime('%Y-%m-%d'),op,'all','crash_reports_count',c,'reports/quarter','regulator','reported','NHTSA SGO 2021-01 ADS incident reports',SGOA if q.year<2025 or (q.year==2025 and q.quarter<=2) else SGO,note)
 # ---- 2. Waymo rider-only cumulative miles (hub releases)
 wm={'2024-06-30':22.2,'2024-07-31':25.3,'2024-09-30':33.1,'2024-12-31':50.1,'2025-03-31':71.6,'2025-06-30':96.0,'2025-09-30':127.2,'2025-12-31':170.7,'2026-03-31':220.6,'2026-06-30':271.3}
@@ -66,15 +67,15 @@ add('2026-10-18','Tesla','all','accidents_per_million_driverless_miles',round(le
 add('2026-10-18','Tesla','all','injury_crashes_count',0,'people injured','company','company-stated',TS,RTT,'Tesla report: 0 people injured in SGO-reported driverless collisions through 18 Oct 2026.')
 # ---- 4. markets
 mk=[('Waymo','Phoenix','US','2020-10-08','2020-10-08','live',355,'https://waymo.com/blog/2020/10/waymo-is-opening-its-fully-driverless/'),
-('Waymo','San Francisco Bay Area','US','2022-12-01','2023-08-10','live',338,'https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-approves-permits-for-cruise-and-waymo-to-charge-fares-for-passenger-service-in-sf-2023'),
-('Waymo','Los Angeles','US','2024-03-14','2024-11-12','live',122,RTL),
+('Waymo','San Francisco Bay Area','US','2022-12-01','2023-08-10','live',346,'https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-approves-permits-for-cruise-and-waymo-to-charge-fares-for-passenger-service-in-sf-2023'),
+('Waymo','Los Angeles','US','2024-03-14','2024-11-12','live',213,RTL),
 ('Waymo','Austin','US','2025-03-04','2025-03-04','live (Uber app)',150,RTL),
 ('Waymo','Atlanta','US','2025-06-24','2025-06-24','live (Uber app)',112,RTL),
 ('Waymo','Miami','US','2026-01-22','2026-01-22','live',154,WH),
 ('Waymo','Dallas','US','2026-02-24','2026-02-24','live',48,WH),('Waymo','Houston','US','2026-02-24','2026-02-24','live',49,WH),
-('Waymo','San Antonio','US','2026-02-24','2026-02-24','live',59,WH),('Waymo','Orlando','US','2026-02-24','2026-02-24','live',66,WH),
-('Waymo','Nashville','US','2026-04-07','2026-04-07','live',50,WH),('Waymo','Denver','US','2026-09-01','2026-09-01','live',None,WH),
-('Waymo','Tampa','US','2026-09-01','2026-09-01','live',44,WH),('Waymo','San Diego','US','2026-09-01','2026-09-01','live',46,WH),
+('Waymo','San Antonio','US','2026-02-24','2026-02-24','live',59,WH),('Waymo','Orlando','US','2026-02-24','2026-02-24','live',118,WH),
+('Waymo','Nashville','US','2026-04-07','2026-04-07','live',78,WH),('Waymo','Denver','US','2026-09-01','2026-09-01','live',None,WH),
+('Waymo','Tampa','US','2026-09-01','2026-09-01','live',44,WH),('Waymo','San Diego','US','2026-09-01','2026-09-01','live',83,WH),
 ('Waymo','Las Vegas','US','2026-09-14','2026-09-14','rolling out (riders added gradually)',None,'https://www.robotaxistats.com/services/waymo/'),
 ('Tesla','Austin','US','2026-01-22','2025-06-22','live',272,RTT),('Tesla','Dallas','US','2026-04-18','2026-04-18','live',None,RTT),
 ('Tesla','Houston','US','2026-04-18','2026-04-18','live',None,RTT),('Tesla','Miami','US','2026-07-03','2026-07-03','live',None,RTT),
@@ -82,7 +83,7 @@ mk=[('Waymo','Phoenix','US','2020-10-08','2020-10-08','live',355,'https://waymo.
 ('Tesla','Fort Worth','US','2026-11-02','2026-11-02','live',None,'https://www.notateslaapp.com/news/4932/tesla-expands-robotaxi-service-launches-unsupervised-rides-in-fort-worth'),
 ('Tesla','San Francisco Bay Area','US',None,None,'supervised (safety driver) - not driverless',None,RTT),
 ('Tesla','Las Vegas','US',None,None,'coming soon',None,RTT),('Tesla','Phoenix','US',None,None,'coming soon',None,RTT),
-('Tesla','San Antonio','US',None,None,'coming soon',None,RTT),('Tesla','Jacksonville','US',None,None,'coming soon',None,RTT),
+('Tesla','San Antonio','US','2026-11-09','2026-11-09','live',None,'https://www.tesla.com/robotaxi'),('Tesla','Jacksonville','US',None,None,'coming soon',None,RTT),
 ('Zoox','Las Vegas','US',None,'2026-08-10','live (paid)',None,'https://www.reuters.com/business/autos-transportation/amazons-zoox-start-paid-robotaxi-rides-vegas-next-week-2026-08-05/'),
 ('Zoox','San Francisco Bay Area','US',None,None,'testing / early riders',None,'https://www.robotaxistats.com/services/zoox/'),
 ('Pony.ai','Guangzhou','CN',None,None,'live',None,'https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-second-quarter-2026-financial-results-total'),
@@ -91,7 +92,7 @@ mk=[('Waymo','Phoenix','US','2020-10-08','2020-10-08','live',355,'https://waymo.
 ('Baidu Apollo Go','Wuhan','CN',None,None,'live',None,'https://wh.bendibao.com/news/2024229/176753.shtm'),
 ('Baidu Apollo Go','Dubai','AE',None,None,'live (fully driverless commercial, Q2 2026)',None,'https://www.sec.gov/Archives/edgar/data/1329099/000119312526355431/d112854dex991.htm'),
 ]
-notes_mk={('Waymo','San Francisco Bay Area'):'Driverless start date = robotracker first SF area point; paid driverless from CPUC approval 10 Aug 2023.',('Tesla','Austin'):'Paid service from 22 Jun 2025 with passenger-seat safety monitor; no monitor from 22 Jan 2026. Area 272 sq mi per robotracker.',('Waymo','Los Angeles'):'Paid rides to waitlist from Mar 2024; open to all 12 Nov 2024.'}
+notes_mk={('Waymo','San Francisco Bay Area'):'Driverless start date = robotracker first SF area point; paid driverless from CPUC approval 10 Aug 2023.',('Tesla','Austin'):'Paid service from 22 Jun 2025 with passenger-seat safety monitor; no monitor from 22 Jan 2026. Area 435 sq mi per robotracker (9 Nov 2026), up from 272.',('Tesla','San Antonio'):'Unsupervised (no in-car monitor) public rides from 5am CT 9 Nov 2026; Tesla site lists it among live autonomous cities. Launch area 273 sq mi per robotracker.',('Waymo','Los Angeles'):'Paid rides to waitlist from Mar 2024; open to all 12 Nov 2024. robotracker land area 213 sq mi from 27 Oct 2026.'}
 M=[]
 for op,c,co,dd,pd_,st,sq,u in mk:
     M.append(dict(operator=op,market=c,city=c,country=co,driverless_launch_date=dd,paid_launch_date=pd_,status=st,geofence_sq_mi=sq,geofence_km2=round(sq*2.589988,1) if sq else None,source_url=u,notes=notes_mk.get((op,c),'')))
@@ -110,7 +111,7 @@ for line in open(R+'rt_hist.txt'):
     seen=None
     for x,y in ast.literal_eval(pts):
         if y==0 or y==seen: continue
-        seen=y; add(x,op,'all','geofence_area_sq_mi',y,'sq mi','third-party','analyst estimate','robotracker.app leaderboard history',RTL,'Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only.')
+        seen=y; add(x,op,'all','geofence_area_sq_mi',y,'sq mi','third-party','analyst estimate','robotracker.app leaderboard history',RTL,'Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only.')
 add('2026-05-13','Waymo','all','geofence_area_sq_mi_company_stated',1400,'sq mi','company','company-stated','Waymo blog','https://waymo.com/blog/shorts/growing-to-1400-sqm/','"over 1,400 square miles across 11 cities" over following weeks.')
 # ---- 5. cost per mile
 cpm=[('2026-04-30','Waymo',1.43,'Morgan Stanley (Percoco) - current Jaguar fleet','https://finance.yahoo.com/markets/stocks/articles/tesla-stock-investors-just-got-083200689.html',''),
@@ -156,9 +157,11 @@ fl=[('2025-05-05','Waymo','all',1500,'Waymo blog May 2025 (1,500+)','https://www
 ('2026-09-01','Waymo','all',4000,'TechCrunch (more than 4,000)','https://techcrunch.com/2026/09/24/waymo-is-scaling-fast-heres-what-the-fleet-data-shows/','reported'),
 ('2026-01-31','Zoox','all',50,'Motorgrail via research dossier (~50)','https://www.reuters.com/business/autos-transportation/amazons-zoox-start-paid-robotaxi-rides-vegas-next-week-2026-08-05/','reported'),
 ('2026-09-17','Zoox','all',100,'TechCrunch (~100)','https://techcrunch.com/2026/09/17/','reported'),
+('2026-11-04','Zoox','all',150,'Zoox CEO Aicha Evans at WSJ Tech Live, via Driverless.news (~150)','https://www.driverless.news/article/zoox-test-fleet-europe-asia-2027','reported'),
 ('2026-06-30','Pony.ai','all',1975,'Pony.ai Q2 2026 6-K','https://www.sec.gov/Archives/edgar/data/1969302/000110465926098113/tm2623382d1_ex99-1.htm','company-stated'),
 ('2026-04-30','WeRide','all',1300,'WeRide SEC filing (~1,300 robotaxis)','https://www.sec.gov/Archives/edgar/data/0001867729/','company-stated'),
 ('2026-07-31','WeRide','all',1800,'WeRide IR (>1,800 robotaxis)','https://ir.weride.ai/node/9321/html','company-stated'),
+('2026-10-31','WeRide','all',2300,'WeRide Q3 2026 results (>2,300 robotaxis)','https://ir.weride.ai/news-releases/news-release-details/overseas-revenue-1715-yoy-contributing-nearly-half-total-revenue','company-stated'),
 ('2026-10-15','Tesla','Austin',300,'Teslarati (300+ Cybercabs in Austin service)','https://www.teslarati.com/tesla-cybercab-dallas/','reported')]
 for dt,op,m,v,s,u,c in fl: add(dt,op,m,'fleet_size',v,'vehicles','company' if c=='company-stated' else 'media',c,s,u,'Approximate where source says ~ or more than.' + (' Cybercabs only.' if op=='Tesla' else ''))
 for dt,v in [('2026-06-09',69),('2026-09-29',546),('2026-10-03',589),('2026-10-10',739),('2026-10-22',858),('2026-10-24',970),('2026-10-27',1080)]:
@@ -290,7 +293,7 @@ for (op,q),fare in sorted(cons.items()):
 # miles per vehicle per day (Tesla Austin derived)
 # ---- weekly refresh 4 Nov 2026
 add('2026-11-02','Tesla','Fort Worth','geofence_area_sq_mi',143,'sq mi','media','analyst estimate','Not a Tesla App / Sawyer Merritt estimate from Tesla launch map','https://www.notateslaapp.com/news/4932/tesla-expands-robotaxi-service-launches-unsupervised-rides-in-fort-worth','Launch geofence, unsupervised (no monitor) from 2 Nov 2026 6am CT. Tesla gave no area; EVwire estimates ~142 sq mi, Robotaxi Log tracing ~104 sq mi. Advertised polygon, not robotracker land area.')
-add('2026-11-03','Waymo','Los Angeles','geofence_area_sq_mi_company_stated',210,'sq mi','company','company-stated','Waymo announcement via LA Times / LA Magazine','https://www.latimes.com/business/story/2026-11-03/waymo-expands-to-torrance-manhattan-beach-other-corners-of-la-county','After adding Torrance, El Segundo and Manhattan Beach (3 Nov 2026). Company-advertised area; robotracker land-area basis (122 sq mi on 27 Oct) differs.')
+add('2026-11-03','Waymo','Los Angeles','geofence_area_sq_mi_company_stated',210,'sq mi','company','company-stated','Waymo announcement via LA Times / LA Magazine','https://www.latimes.com/business/story/2026-11-03/waymo-expands-to-torrance-manhattan-beach-other-corners-of-la-county','After adding Torrance, El Segundo and Manhattan Beach (3 Nov 2026). Company-advertised area; robotracker land area is 213 sq mi from 27 Oct 2026.')
 add('2026-11-06','Tesla','Texas','fleet_size_registrations',1244,'vehicles','regulator','reported','Texas DMV registry via Robotaxi Tracker weekly newsletter (6 Nov 2026; +164 in week, Model Y 671 + Cybercab 573)','https://weekly.robotaxitracker.com/p/waymo-breaks-up-with-uber-as-tesla','Registered, not necessarily in service; statewide Texas. Waymo Texas registrations 1,285 same week (not tracked).')
 
 # ---- population covered by service areas (added 13 Nov 2026, Andy request)
@@ -330,11 +333,36 @@ for op,data in rp['datasets'].items():
         v=round(p_['y']*1e6)
         if v==0 or v==seen: continue   # 2025-01-01 axis anchor and read-date carry-forward points repeat the prior value
         seen=v
-        add(p_['x'],op,'all','population_covered',v,'people','third-party','analyst estimate','robotracker.app leaderboard population history',RTLP,'Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). '+('Tesla counts Austin only; its other cities are listed as testing.' if op=='Tesla' else 'Includes Austin and Atlanta (Uber app); excludes invite-only Denver and Las Vegas.')+' Same basis as geofence_area_sq_mi.')
+        add(p_['x'],op,'all','population_covered',v,'people','third-party','analyst estimate','robotracker.app leaderboard population history',RTLP,'Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). '+('Tesla was Austin only until 19 Nov 2026, then Austin+Dallas; other Tesla cities remain testing-classified on the leaderboard even when unsupervised.' if op=='Tesla' else 'Includes Austin and Atlanta (Uber app); excludes invite-only Denver and Las Vegas.')+' Same basis as geofence_area_sq_mi.')
 # outside the US: company statements
 add('2022-12-26','Baidu Apollo Go','Wuhan','population_covered',1.0e6,'people','company','company-stated','Baidu announcement via Wuhan government','https://english.wuhan.gov.cn/H_1/NWP/202212/t20221227_2120473.shtml','Apollo Go service area 130 km2 in Wuhan "serving a population of 1 million" after tripling the area.')
 add('2024-05-15','Baidu Apollo Go','Wuhan','population_covered',7.7e6,'people','company','company-stated','Baidu Apollo Day 2024 (via QbitAI)','https://www.qbitai.com/2024/05/142906.html','Wuhan service area 3,000 km2 "covering nearly 7.7 million people". Baidu PR of 8 Mar 2024 gives the same 3,000 km2 / 7.7M for Wuhan\'s AV test zone overall.')
 add('2026-08-18','Pony.ai','Guangzhou','population_covered',7.0e6,'people','company','company-stated','Pony.ai Q2 2026 earnings call (CEO James Peng)','https://www.fool.com/earnings/call-transcripts/2026/08/25/pony-ai-pony-q2-2026-earnings-call-transcript/','Guangzhou operating area across Haizhu, Tianhe, Huangpu and Panyu districts "covering a population of over 7 million" (lower bound).')
+add('2026-10-29','Waymo','Texas','fleet_size_registrations',1259,'vehicles','regulator','reported','Texas DMV automated vehicle authorizations (via GoodCarBadCar)','https://www.goodcarbadcar.net/texas-robotaxi-authorizations-tesla-waymo-november-2026/','Authorized to run driverless, not necessarily in service; statewide Texas.')
+add('2026-11-16','Waymo','Texas','fleet_size_registrations',1321,'vehicles','regulator','reported','Texas DMV automated vehicle authorizations (via GoodCarBadCar / The Robotaxi Report)','https://www.goodcarbadcar.net/texas-robotaxi-authorizations-tesla-waymo-november-2026/','Authorized to run driverless, not necessarily in service; statewide Texas.')
+add('2026-11-16','Tesla','Texas','fleet_size_registrations',1306,'vehicles','regulator','reported','Texas DMV automated vehicle authorizations (via GoodCarBadCar / The Robotaxi Report)','https://www.goodcarbadcar.net/texas-robotaxi-authorizations-tesla-waymo-november-2026/','Authorized to run driverless, not necessarily in service; statewide Texas.')
+add('2026-10-28','Waymo','all','cumulative_driverless_miles',300000000,'miles','company','company-stated','Alphabet Q3 2026 remarks (Pichai), via CNBC','https://www.cnbc.com/2026/10/28/as-waymo-expands-overseas-it-remains-a-niche-cash-burning-business.html','"More than 300 million fully autonomous miles."')
+add('2026-11-16','Tesla','all','cumulative_driverless_miles',5300000,'miles','media','analyst estimate','JPMorgan note (16 Nov 2026) via Self Drive News','https://selfdrivenews.com/tesla-robotaxi-miles-5-million-owner-car-trials/','JPMorgan estimate of ~5.3M cumulative unsupervised miles. Tesla page counter read 5,471,048 on 17 Nov but does not say driverless-only, so not used.')
+
+add('2026-09-30','Pony.ai','all','fleet_size',2768,'vehicles','company','company-stated','Pony.ai Q3 2026 results','https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total','Robotaxi fleet as of 30 Sep 2026; FY target 3,500.')
+add('2026-09-30','Pony.ai','all','robotaxi_revenue_usd',17800000,'USD/quarter','company','company-stated','Pony.ai Q3 2026 results','https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total','US$17.8M (RMB119.1M) as stated by company; no conversion applied.')
+add('2026-10-31','Baidu Apollo Go','all','markets_count',30,'cities','company','company-stated','Baidu Q3 2026 results via Driverless.news','https://www.driverless.news/article/baidu-apollo-go-30-cities-q3-2026','"Global footprint" incl. testing/pilots (as of Oct 2026) - not comparable with US counts.')
+
+# ---- weekly refresh 2 Dec 2026
+add('2026-11-27','Tesla','Texas','fleet_size_registrations',1841,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via robotaxistats / EVwire)','https://www.robotaxistats.com/','Registered, not necessarily in service; statewide Texas. As of 27 Nov 2026 PT (EVwire check 27 Nov 2026 08:41 UTC). Mix includes unlabeled new VINs; not a count of cars in paid service.')
+add('2026-12-01','Waymo','Texas','fleet_size_registrations',1458,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via robotaxistats / Robotaxi Tracker)','https://www.robotaxistats.com/','Authorized to run driverless, not necessarily in service; statewide Texas. As of 1 Dec 2026 PT.')
+add('2026-11-09','Tesla','Austin','geofence_area_sq_mi',435,'sq mi','third-party','analyst estimate','robotracker.app (land area)','https://robotracker.app/updates','Austin expansion 9 Nov 2026, 272 to 435 sq mi land area. Advertised-polygon traces are higher (~427).')
+add('2026-11-09','Tesla','San Antonio','geofence_area_sq_mi',273,'sq mi','third-party','analyst estimate','robotracker.app (land area)','https://robotracker.app/updates','Launch area, unsupervised from 5am CT 9 Nov 2026. robotracker still classifies the city as testing (its adequate-fleet/Cybercab rule); service is public and driverless. Not a Tesla App advertised ~274 sq mi.')
+add('2026-11-16','Tesla','Miami','geofence_area_sq_mi',59,'sq mi','third-party','analyst estimate','robotracker.app (land area)','https://robotracker.app/updates','Miami testing-classified area expanded 16 Nov 2026, 30 to 59 sq mi land area.')
+add('2026-11-25','Tesla','Dallas','geofence_area_sq_mi',149,'sq mi','third-party','analyst estimate','robotracker.app (land area)','https://robotracker.app/updates','Dallas became robotracker-active on 19 Nov 2026 (Cybercab public rides, 81 sq mi) and expanded to 149 sq mi on 25 Nov.')
+add('2026-11-19','Waymo','all','fleet_size',4488,'vehicles','regulator','reported','NHTSA Part 573 recall population (campaign 26E086)','https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf','Total number of potentially involved: 4,488 fifth- and sixth-generation ADS capable of driverless operation. Submitted 19 Nov 2026. Recall population, not a count of cars in paid service. Waymo owns all potentially affected vehicles. Same basis as the May and June 2026 recall-population points.')
+# latest markets.csv geofences (mk tuples keep the 27 Oct snapshot used for that day's metric points)
+_latest_geo={('Tesla','Austin'):435,('Tesla','Dallas'):149,('Tesla','San Antonio'):273,('Tesla','Miami'):59,('Tesla','Fort Worth'):143}
+for _x in M:
+    _sq=_latest_geo.get((_x['operator'],_x['market']))
+    if _sq:
+        _x['geofence_sq_mi']=_sq; _x['geofence_km2']=round(_sq*2.589988,1)
+
 df=pd.DataFrame(rows).sort_values(['metric','operator','market','date'])
 dup=df[df.duplicated(['operator','market','metric','date'],keep=False)]
 assert dup.empty, dup.to_string()
@@ -361,7 +389,7 @@ for x in M:
     if k in _pl.index: x['population_covered']=int(_pl.loc[k].value); x['population_date']=_pl.loc[k].date; x['population_source']=_pl.loc[k].source_url
 mdf=pd.DataFrame(M); mdf['population_covered']=mdf['population_covered'].astype('Int64'); mdf.to_csv(O+'markets.csv',index=False)
 clean=lambda recs:[{k:v for k,v in r.items() if v is not None and v==v and v!=''} for r in recs]
-json.dump({'generated_at':'2026-11-13','chart_config':cfg,'metrics':clean(df.to_dict('records')),'markets':[{k:(int(v) if k=='population_covered' else v) for k,v in r.items()} for r in clean(mdf.astype(object).where(mdf.notna(),None).to_dict('records'))]},open(O+'data.json','w'),indent=1)
+json.dump({'generated_at':'2026-12-02','chart_config':cfg,'metrics':clean(df.to_dict('records')),'markets':[{k:(int(v) if k=='population_covered' else v) for k,v in r.items()} for r in clean(mdf.astype(object).where(mdf.notna(),None).to_dict('records'))]},open(O+'data.json','w'),indent=1)
 import shutil
 os.makedirs('/workspace/robotaxi-site/data',exist_ok=True)
 for fn in ['data.json','metrics.csv','markets.csv','README.md']: shutil.copy(O+fn,'/workspace/robotaxi-site/data/'+fn)

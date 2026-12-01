@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-25",
+ "generated_at": "2026-12-02",
  "chart_config": [
   {
    "metric": "accidents_per_million_driverless_miles",
@@ -61,7 +61,7 @@
     "Waymo",
     "Zoox"
    ],
-   "max_points_per_series": 21,
+   "max_points_per_series": 22,
    "publish": true
   },
   {
@@ -209,7 +209,7 @@
    "series": [
     "Texas"
    ],
-   "max_points_per_series": 9,
+   "max_points_per_series": 10,
    "publish": false
   },
   {
@@ -218,7 +218,7 @@
    "series": [
     "Texas"
    ],
-   "max_points_per_series": 2,
+   "max_points_per_series": 3,
    "publish": false
   },
   {
@@ -247,7 +247,7 @@
     "Tesla",
     "Waymo"
    ],
-   "max_points_per_series": 26,
+   "max_points_per_series": 27,
    "publish": true
   },
   {
@@ -255,11 +255,12 @@
    "group": "breakdown:Tesla",
    "series": [
     "Austin",
+    "Dallas",
     "Houston",
     "Miami",
     "Tampa"
    ],
-   "max_points_per_series": 6,
+   "max_points_per_series": 7,
    "publish": true
   },
   {
@@ -464,8 +465,11 @@
    "metric": "population_covered",
    "group": "breakdown:Zoox",
    "series": [
+    "Atlanta",
     "Austin",
     "Las Vegas",
+    "Los Angeles",
+    "Miami",
     "San Francisco Bay Area"
    ],
    "max_points_per_series": 2,
@@ -479,7 +483,7 @@
     "Waymo",
     "Zoox"
    ],
-   "max_points_per_series": 6,
+   "max_points_per_series": 8,
    "publish": true
   },
   {
@@ -527,13 +531,13 @@
    "operator": "Tesla",
    "market": "all",
    "metric": "accidents_per_million_driverless_miles",
-   "value": 6.77,
+   "value": 9.03,
    "unit": "crashes per M mi (cumulative)",
    "source_type": "derived",
    "confidence": "derived [E]",
    "source_name": "NHTSA SGO Tesla ADS reports Feb-Sep 2026 / Tesla 3.1M unsupervised miles (22 Jan-18 Oct 2026)",
    "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
-   "notes": "21 SGO reports. Rough: Jan 2026 excluded (mix of monitored and unsupervised); SGO reports may include remaining monitored/Bay Area-excluded ops; miles window extends to 18 Oct so rate is likely understated slightly. Any severity, any fault - comparable in definition to Waymo cumulative series but not in mix."
+   "notes": "28 SGO reports. Rough: Jan 2026 excluded (mix of monitored and unsupervised); SGO reports may include remaining monitored/Bay Area-excluded ops; miles window extends to 18 Oct so rate is likely understated slightly. Any severity, any fault - comparable in definition to Waymo cumulative series but not in mix."
   },
   {
    "date": "2024-06-30",
@@ -928,13 +932,13 @@
    "operator": "Tesla",
    "market": "all",
    "metric": "crash_reports_count",
-   "value": 12.0,
+   "value": 19.0,
    "unit": "reports/quarter",
    "source_type": "regulator",
    "confidence": "reported",
    "source_name": "NHTSA SGO 2021-01 ADS incident reports",
    "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
-   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter likely incomplete (reporting lag; file through Sep 2026)."
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Updated with the 16 Nov 2026 SGO release (reports received through 15 Oct 2026); later-arriving reports may still be added."
   },
   {
    "date": "2021-09-30",
@@ -1201,13 +1205,26 @@
    "operator": "Waymo",
    "market": "all",
    "metric": "crash_reports_count",
-   "value": 178.0,
+   "value": 319.0,
    "unit": "reports/quarter",
    "source_type": "regulator",
    "confidence": "reported",
    "source_name": "NHTSA SGO 2021-01 ADS incident reports",
    "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
-   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter likely incomplete (reporting lag; file through Sep 2026)."
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Updated with the 16 Nov 2026 SGO release (reports received through 15 Oct 2026); later-arriving reports may still be added."
+  },
+  {
+   "date": "2026-12-31",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "crash_reports_count",
+   "value": 17.0,
+   "unit": "reports/quarter",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "NHTSA SGO 2021-01 ADS incident reports",
+   "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter incomplete (NHTSA SGO 16 Nov 2026 release: reports received through 15 Oct 2026)."
   },
   {
    "date": "2021-09-30",
@@ -1474,13 +1491,26 @@
    "operator": "Zoox",
    "market": "all",
    "metric": "crash_reports_count",
-   "value": 15.0,
+   "value": 29.0,
    "unit": "reports/quarter",
    "source_type": "regulator",
    "confidence": "reported",
    "source_name": "NHTSA SGO 2021-01 ADS incident reports",
    "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
-   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter likely incomplete (reporting lag; file through Sep 2026)."
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Updated with the 16 Nov 2026 SGO release (reports received through 15 Oct 2026); later-arriving reports may still be added."
+  },
+  {
+   "date": "2026-12-31",
+   "operator": "Zoox",
+   "market": "all",
+   "metric": "crash_reports_count",
+   "value": 1.0,
+   "unit": "reports/quarter",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "NHTSA SGO 2021-01 ADS incident reports",
+   "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter incomplete (NHTSA SGO 16 Nov 2026 release: reports received through 15 Oct 2026)."
   },
   {
    "date": "2026-03-31",
@@ -2705,6 +2735,19 @@
    "notes": "Approximate where source says ~ or more than."
   },
   {
+   "date": "2026-11-19",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "fleet_size",
+   "value": 4488.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "NHTSA Part 573 recall population (campaign 26E086)",
+   "source_url": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf",
+   "notes": "Total number of potentially involved: 4,488 fifth- and sixth-generation ADS capable of driverless operation. Submitted 19 Nov 2026. Recall population, not a count of cars in paid service. Waymo owns all potentially affected vehicles. Same basis as the May and June 2026 recall-population points."
+  },
+  {
    "date": "2026-04-30",
    "operator": "WeRide",
    "market": "all",
@@ -2731,6 +2774,19 @@
    "notes": "Approximate where source says ~ or more than."
   },
   {
+   "date": "2026-10-31",
+   "operator": "WeRide",
+   "market": "all",
+   "metric": "fleet_size",
+   "value": 2300.0,
+   "unit": "vehicles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "WeRide Q3 2026 results (>2,300 robotaxis)",
+   "source_url": "https://ir.weride.ai/news-releases/news-release-details/overseas-revenue-1715-yoy-contributing-nearly-half-total-revenue",
+   "notes": "Approximate where source says ~ or more than."
+  },
+  {
    "date": "2026-01-31",
    "operator": "Zoox",
    "market": "all",
@@ -2754,6 +2810,19 @@
    "confidence": "reported",
    "source_name": "TechCrunch (~100)",
    "source_url": "https://techcrunch.com/2026/09/17/",
+   "notes": "Approximate where source says ~ or more than."
+  },
+  {
+   "date": "2026-11-04",
+   "operator": "Zoox",
+   "market": "all",
+   "metric": "fleet_size",
+   "value": 150.0,
+   "unit": "vehicles",
+   "source_type": "media",
+   "confidence": "reported",
+   "source_name": "Zoox CEO Aicha Evans at WSJ Tech Live, via Driverless.news (~150)",
+   "source_url": "https://www.driverless.news/article/zoox-test-fleet-europe-asia-2027",
    "notes": "Approximate where source says ~ or more than."
   },
   {
@@ -2874,6 +2943,19 @@
    "notes": "Authorized to run driverless, not necessarily in service; statewide Texas."
   },
   {
+   "date": "2026-11-27",
+   "operator": "Tesla",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 1841.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via robotaxistats / EVwire)",
+   "source_url": "https://www.robotaxistats.com/",
+   "notes": "Registered, not necessarily in service; statewide Texas. As of 27 Nov 2026 PT (EVwire check 27 Nov 2026 08:41 UTC). Mix includes unlabeled new VINs; not a count of cars in paid service."
+  },
+  {
    "date": "2026-10-29",
    "operator": "Waymo",
    "market": "Texas",
@@ -2898,6 +2980,19 @@
    "source_name": "Texas DMV automated vehicle authorizations (via GoodCarBadCar / The Robotaxi Report)",
    "source_url": "https://www.goodcarbadcar.net/texas-robotaxi-authorizations-tesla-waymo-november-2026/",
    "notes": "Authorized to run driverless, not necessarily in service; statewide Texas."
+  },
+  {
+   "date": "2026-12-01",
+   "operator": "Waymo",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 1458.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via robotaxistats / Robotaxi Tracker)",
+   "source_url": "https://www.robotaxistats.com/",
+   "notes": "Authorized to run driverless, not necessarily in service; statewide Texas. As of 1 Dec 2026 PT."
   },
   {
    "date": "2025-11-25",
@@ -3173,6 +3268,19 @@
    "notes": "Third-party measurement; companies rarely publish per-city area."
   },
   {
+   "date": "2026-11-09",
+   "operator": "Tesla",
+   "market": "Austin",
+   "metric": "geofence_area_sq_mi",
+   "value": 435.0,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app (land area)",
+   "source_url": "https://robotracker.app/updates",
+   "notes": "Austin expansion 9 Nov 2026, 272 to 435 sq mi land area. Advertised-polygon traces are higher (~427)."
+  },
+  {
    "date": "2026-08-31",
    "operator": "Tesla",
    "market": "Dallas",
@@ -3184,6 +3292,19 @@
    "source_name": "@shipfrontierai geofence sizes",
    "source_url": "https://x.com/shipfrontierai/status/2094461191246545022",
    "notes": "Advertised app polygon area as posted on X (community [C]); robotracker.app land-area figures may differ. Trackers note Houston usable area ~26% smaller than advertised."
+  },
+  {
+   "date": "2026-11-25",
+   "operator": "Tesla",
+   "market": "Dallas",
+   "metric": "geofence_area_sq_mi",
+   "value": 149.0,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app (land area)",
+   "source_url": "https://robotracker.app/updates",
+   "notes": "Dallas became robotracker-active on 19 Nov 2026 (Cybercab public rides, 81 sq mi) and expanded to 149 sq mi on 25 Nov."
   },
   {
    "date": "2026-11-02",
@@ -3251,6 +3372,19 @@
    "notes": "Advertised app polygon area as posted on X (community [C]); robotracker.app land-area figures may differ. Trackers note Houston usable area ~26% smaller than advertised."
   },
   {
+   "date": "2026-11-16",
+   "operator": "Tesla",
+   "market": "Miami",
+   "metric": "geofence_area_sq_mi",
+   "value": 59.0,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app (land area)",
+   "source_url": "https://robotracker.app/updates",
+   "notes": "Miami testing-classified area expanded 16 Nov 2026, 30 to 59 sq mi land area."
+  },
+  {
    "date": "2026-08-31",
    "operator": "Tesla",
    "market": "Orlando",
@@ -3262,6 +3396,19 @@
    "source_name": "@shipfrontierai geofence sizes",
    "source_url": "https://x.com/shipfrontierai/status/2094461191246545022",
    "notes": "Advertised app polygon area as posted on X (community [C]); robotracker.app land-area figures may differ. Trackers note Houston usable area ~26% smaller than advertised."
+  },
+  {
+   "date": "2026-11-09",
+   "operator": "Tesla",
+   "market": "San Antonio",
+   "metric": "geofence_area_sq_mi",
+   "value": 273.0,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app (land area)",
+   "source_url": "https://robotracker.app/updates",
+   "notes": "Launch area, unsupervised from 5am CT 9 Nov 2026. robotracker still classifies the city as testing (its adequate-fleet/Cybercab rule); service is public and driverless. Not a Tesla App advertised ~274 sq mi."
   },
   {
    "date": "2026-08-31",
@@ -3300,7 +3447,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-10-23",
@@ -3313,7 +3460,46 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
+  },
+  {
+   "date": "2026-11-09",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "geofence_area_sq_mi",
+   "value": 434.9,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard history",
+   "source_url": "https://robotracker.app/leaderboard",
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
+  },
+  {
+   "date": "2026-11-19",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "geofence_area_sq_mi",
+   "value": 515.9,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard history",
+   "source_url": "https://robotracker.app/leaderboard",
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
+  },
+  {
+   "date": "2026-11-25",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "geofence_area_sq_mi",
+   "value": 583.4,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard history",
+   "source_url": "https://robotracker.app/leaderboard",
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-10-27",
@@ -3398,7 +3584,7 @@
    "operator": "Waymo",
    "market": "Los Angeles",
    "metric": "geofence_area_sq_mi",
-   "value": 122.0,
+   "value": 213.0,
    "unit": "sq mi",
    "source_type": "third-party",
    "confidence": "analyst estimate",
@@ -3424,7 +3610,7 @@
    "operator": "Waymo",
    "market": "Nashville",
    "metric": "geofence_area_sq_mi",
-   "value": 50.0,
+   "value": 78.0,
    "unit": "sq mi",
    "source_type": "third-party",
    "confidence": "analyst estimate",
@@ -3437,7 +3623,7 @@
    "operator": "Waymo",
    "market": "Orlando",
    "metric": "geofence_area_sq_mi",
-   "value": 66.0,
+   "value": 118.0,
    "unit": "sq mi",
    "source_type": "third-party",
    "confidence": "analyst estimate",
@@ -3502,7 +3688,7 @@
    "operator": "Waymo",
    "market": "San Diego",
    "metric": "geofence_area_sq_mi",
-   "value": 46.0,
+   "value": 83.0,
    "unit": "sq mi",
    "source_type": "third-party",
    "confidence": "analyst estimate",
@@ -3528,7 +3714,7 @@
    "operator": "Waymo",
    "market": "San Francisco Bay Area",
    "metric": "geofence_area_sq_mi",
-   "value": 338.0,
+   "value": 346.0,
    "unit": "sq mi",
    "source_type": "third-party",
    "confidence": "analyst estimate",
@@ -3560,7 +3746,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2022-12-01",
@@ -3573,7 +3759,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2023-05-04",
@@ -3586,7 +3772,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2023-07-07",
@@ -3599,7 +3785,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2024-06-05",
@@ -3612,7 +3798,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2024-06-25",
@@ -3625,7 +3811,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2024-08-06",
@@ -3638,7 +3824,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2024-10-02",
@@ -3651,7 +3837,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2024-11-12",
@@ -3664,7 +3850,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2025-02-11",
@@ -3677,7 +3863,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2025-06-04",
@@ -3690,7 +3876,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2025-06-18",
@@ -3703,7 +3889,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2025-06-24",
@@ -3716,7 +3902,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2025-07-17",
@@ -3729,7 +3915,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2025-11-12",
@@ -3742,7 +3928,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-01-13",
@@ -3755,7 +3941,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-01-28",
@@ -3768,7 +3954,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-04-15",
@@ -3781,7 +3967,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-05-13",
@@ -3794,7 +3980,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-06-25",
@@ -3807,7 +3993,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-07-01",
@@ -3820,7 +4006,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-07-14",
@@ -3833,7 +4019,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-08-04",
@@ -3846,7 +4032,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-08-13",
@@ -3859,7 +4045,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-08-20",
@@ -3872,7 +4058,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-10-14",
@@ -3885,7 +4071,20 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard history",
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout cities; Tesla counted Austin only). Land area only."
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
+  },
+  {
+   "date": "2026-10-27",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "geofence_area_sq_mi",
+   "value": 1809.9,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard history",
+   "source_url": "https://robotracker.app/leaderboard",
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
    "date": "2026-11-03",
@@ -3898,7 +4097,7 @@
    "confidence": "company-stated",
    "source_name": "Waymo announcement via LA Times / LA Magazine",
    "source_url": "https://www.latimes.com/business/story/2026-11-03/waymo-expands-to-torrance-manhattan-beach-other-corners-of-la-county",
-   "notes": "After adding Torrance, El Segundo and Manhattan Beach (3 Nov 2026). Company-advertised area; robotracker land-area basis (122 sq mi on 27 Oct) differs."
+   "notes": "After adding Torrance, El Segundo and Manhattan Beach (3 Nov 2026). Company-advertised area; robotracker land area is 213 sq mi from 27 Oct 2026."
   },
   {
    "date": "2026-05-13",
@@ -4214,6 +4413,18 @@
    "market": "all",
    "metric": "markets_count",
    "value": 7.0,
+   "unit": "metros",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Count of markets.csv driverless launch dates",
+   "notes": "Metros with public driverless rides (no one in driver seat; for Tesla no in-car monitor). Counts launch events; see markets.csv sources."
+  },
+  {
+   "date": "2026-11-09",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "markets_count",
+   "value": 8.0,
    "unit": "metros",
    "source_type": "derived",
    "confidence": "derived [E]",
@@ -4715,6 +4926,32 @@
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 81 sq mi."
   },
   {
+   "date": "2026-11-20",
+   "operator": "Tesla",
+   "market": "Dallas",
+   "metric": "population_covered",
+   "value": 387918.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 82 sq mi."
+  },
+  {
+   "date": "2026-11-25",
+   "operator": "Tesla",
+   "market": "Dallas",
+   "metric": "population_covered",
+   "value": 714257.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 150 sq mi."
+  },
+  {
    "date": "2026-11-02",
    "operator": "Tesla",
    "market": "Fort Worth",
@@ -4767,6 +5004,19 @@
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 31 sq mi."
   },
   {
+   "date": "2026-11-16",
+   "operator": "Tesla",
+   "market": "Miami",
+   "metric": "population_covered",
+   "value": 528277.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 59 sq mi."
+  },
+  {
    "date": "2026-09-15",
    "operator": "Tesla",
    "market": "Orlando",
@@ -4816,7 +5066,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard population history",
    "source_url": "https://robotracker.app/leaderboard?sort_by=population",
-   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla counts Austin only; its other cities are listed as testing. Same basis as geofence_area_sq_mi."
+   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla was Austin only until 19 Nov 2026, then Austin+Dallas; other Tesla cities remain testing-classified on the leaderboard even when unsupervised. Same basis as geofence_area_sq_mi."
   },
   {
    "date": "2026-10-23",
@@ -4829,7 +5079,7 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard population history",
    "source_url": "https://robotracker.app/leaderboard?sort_by=population",
-   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla counts Austin only; its other cities are listed as testing. Same basis as geofence_area_sq_mi."
+   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla was Austin only until 19 Nov 2026, then Austin+Dallas; other Tesla cities remain testing-classified on the leaderboard even when unsupervised. Same basis as geofence_area_sq_mi."
   },
   {
    "date": "2026-11-09",
@@ -4842,7 +5092,33 @@
    "confidence": "analyst estimate",
    "source_name": "robotracker.app leaderboard population history",
    "source_url": "https://robotracker.app/leaderboard?sort_by=population",
-   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla counts Austin only; its other cities are listed as testing. Same basis as geofence_area_sq_mi."
+   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla was Austin only until 19 Nov 2026, then Austin+Dallas; other Tesla cities remain testing-classified on the leaderboard even when unsupervised. Same basis as geofence_area_sq_mi."
+  },
+  {
+   "date": "2026-11-19",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "population_covered",
+   "value": 1324830.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard population history",
+   "source_url": "https://robotracker.app/leaderboard?sort_by=population",
+   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla was Austin only until 19 Nov 2026, then Austin+Dallas; other Tesla cities remain testing-classified on the leaderboard even when unsupervised. Same basis as geofence_area_sq_mi."
+  },
+  {
+   "date": "2026-11-25",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "population_covered",
+   "value": 1655242.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard population history",
+   "source_url": "https://robotracker.app/leaderboard?sort_by=population",
+   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla was Austin only until 19 Nov 2026, then Austin+Dallas; other Tesla cities remain testing-classified on the leaderboard even when unsupervised. Same basis as geofence_area_sq_mi."
   },
   {
    "date": "2026-09-15",
@@ -5508,6 +5784,19 @@
    "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Includes Austin and Atlanta (Uber app); excludes invite-only Denver and Las Vegas. Same basis as geofence_area_sq_mi."
   },
   {
+   "date": "2026-11-28",
+   "operator": "Zoox",
+   "market": "Atlanta",
+   "metric": "population_covered",
+   "value": 9623.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 2 sq mi. Zoox runs between set pickup points; area is the published boundary, not door-to-door coverage."
+  },
+  {
    "date": "2026-11-10",
    "operator": "Zoox",
    "market": "Austin",
@@ -5519,6 +5808,19 @@
    "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
    "source_url": "https://robotaxitracker.com/data/population-coverage.json",
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 15 sq mi. Zoox runs between set pickup points; area is the published boundary, not door-to-door coverage."
+  },
+  {
+   "date": "2026-11-28",
+   "operator": "Zoox",
+   "market": "Austin",
+   "metric": "population_covered",
+   "value": 137787.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 19 sq mi. Zoox runs between set pickup points; area is the published boundary, not door-to-door coverage."
   },
   {
    "date": "2026-09-15",
@@ -5547,6 +5849,45 @@
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 30 sq mi. Zoox runs between set pickup points; area is the published boundary, not door-to-door coverage."
   },
   {
+   "date": "2026-11-28",
+   "operator": "Zoox",
+   "market": "Los Angeles",
+   "metric": "population_covered",
+   "value": 119052.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 11 sq mi. Zoox runs between set pickup points; area is the published boundary, not door-to-door coverage."
+  },
+  {
+   "date": "2026-11-17",
+   "operator": "Zoox",
+   "market": "Miami",
+   "metric": "population_covered",
+   "value": 12041.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 0 sq mi. Zoox runs between set pickup points; area is the published boundary, not door-to-door coverage."
+  },
+  {
+   "date": "2026-11-28",
+   "operator": "Zoox",
+   "market": "Miami",
+   "metric": "population_covered",
+   "value": 174862.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 12 sq mi. Zoox runs between set pickup points; area is the published boundary, not door-to-door coverage."
+  },
+  {
    "date": "2026-09-15",
    "operator": "Zoox",
    "market": "San Francisco Bay Area",
@@ -5558,6 +5899,19 @@
    "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
    "source_url": "https://robotaxitracker.com/data/population-coverage.json",
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 11 sq mi. Zoox runs between set pickup points; area is the published boundary, not door-to-door coverage."
+  },
+  {
+   "date": "2026-12-01",
+   "operator": "Zoox",
+   "market": "San Francisco Bay Area",
+   "metric": "population_covered",
+   "value": 823195.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 39 sq mi. Zoox runs between set pickup points; area is the published boundary, not door-to-door coverage."
   },
   {
    "date": "2026-09-15",
@@ -5623,6 +5977,45 @@
    "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
    "source_url": "https://robotaxitracker.com/data/population-coverage.json",
    "notes": "Sum over 8 published service areas incl. invite-only/early-rider areas: Austin 988,287, Dallas 381,077, Fort Worth 453,812, Houston 1,236,931, Miami 175,715, Orlando 89,099, San Antonio 1,032,190, Tampa 105,554. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
+  },
+  {
+   "date": "2026-11-16",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "population_covered_published_areas",
+   "value": 4815227.0,
+   "unit": "people",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Sum over 8 published service areas incl. invite-only/early-rider areas: Austin 988,287, Dallas 381,077, Fort Worth 453,812, Houston 1,236,931, Miami 528,277, Orlando 89,099, San Antonio 1,032,190, Tampa 105,554. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
+  },
+  {
+   "date": "2026-11-20",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "population_covered_published_areas",
+   "value": 4822068.0,
+   "unit": "people",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Sum over 8 published service areas incl. invite-only/early-rider areas: Austin 988,287, Dallas 387,918, Fort Worth 453,812, Houston 1,236,931, Miami 528,277, Orlando 89,099, San Antonio 1,032,190, Tampa 105,554. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
+  },
+  {
+   "date": "2026-11-25",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "population_covered_published_areas",
+   "value": 5148407.0,
+   "unit": "people",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Sum over 8 published service areas incl. invite-only/early-rider areas: Austin 988,287, Dallas 714,257, Fort Worth 453,812, Houston 1,236,931, Miami 528,277, Orlando 89,099, San Antonio 1,032,190, Tampa 105,554. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
   },
   {
    "date": "2026-09-15",
@@ -5740,6 +6133,45 @@
    "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
    "source_url": "https://robotaxitracker.com/data/population-coverage.json",
    "notes": "Sum over 3 published service areas incl. invite-only/early-rider areas: Austin 120,639, Las Vegas 107,930, San Francisco Bay Area 357,744. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
+  },
+  {
+   "date": "2026-11-17",
+   "operator": "Zoox",
+   "market": "all",
+   "metric": "population_covered_published_areas",
+   "value": 598354.0,
+   "unit": "people",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Sum over 4 published service areas incl. invite-only/early-rider areas: Austin 120,639, Las Vegas 107,930, Miami 12,041, San Francisco Bay Area 357,744. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
+  },
+  {
+   "date": "2026-11-28",
+   "operator": "Zoox",
+   "market": "all",
+   "metric": "population_covered_published_areas",
+   "value": 906998.0,
+   "unit": "people",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Sum over 6 published service areas incl. invite-only/early-rider areas: Atlanta 9,623, Austin 137,787, Las Vegas 107,930, Los Angeles 119,052, Miami 174,862, San Francisco Bay Area 357,744. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
+  },
+  {
+   "date": "2026-12-01",
+   "operator": "Zoox",
+   "market": "all",
+   "metric": "population_covered_published_areas",
+   "value": 1372449.0,
+   "unit": "people",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Sum over 6 published service areas incl. invite-only/early-rider areas: Atlanta 9,623, Austin 137,787, Las Vegas 107,930, Los Angeles 119,052, Miami 174,862, San Francisco Bay Area 823,195. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
   },
   {
    "date": "2026-09-15",
@@ -5921,8 +6353,8 @@
    "driverless_launch_date": "2022-12-01",
    "paid_launch_date": "2023-08-10",
    "status": "live",
-   "geofence_sq_mi": 338.0,
-   "geofence_km2": 875.4,
+   "geofence_sq_mi": 346.0,
+   "geofence_km2": 896.1,
    "source_url": "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-approves-permits-for-cruise-and-waymo-to-charge-fares-for-passenger-service-in-sf-2023",
    "notes": "Driverless start date = robotracker first SF area point; paid driverless from CPUC approval 10 Aug 2023.",
    "population_covered": 2619269,
@@ -5937,10 +6369,10 @@
    "driverless_launch_date": "2024-03-14",
    "paid_launch_date": "2024-11-12",
    "status": "live",
-   "geofence_sq_mi": 122.0,
-   "geofence_km2": 316.0,
+   "geofence_sq_mi": 213.0,
+   "geofence_km2": 551.7,
    "source_url": "https://robotracker.app/leaderboard",
-   "notes": "Paid rides to waitlist from Mar 2024; open to all 12 Nov 2024.",
+   "notes": "Paid rides to waitlist from Mar 2024; open to all 12 Nov 2024. robotracker land area 213 sq mi from 27 Oct 2026.",
    "population_covered": 2527215,
    "population_date": "2026-11-03",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
@@ -6043,8 +6475,8 @@
    "driverless_launch_date": "2026-02-24",
    "paid_launch_date": "2026-02-24",
    "status": "live",
-   "geofence_sq_mi": 66.0,
-   "geofence_km2": 170.9,
+   "geofence_sq_mi": 118.0,
+   "geofence_km2": 305.6,
    "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
    "population_covered": 315805,
    "population_date": "2026-10-27",
@@ -6058,8 +6490,8 @@
    "driverless_launch_date": "2026-04-07",
    "paid_launch_date": "2026-04-07",
    "status": "live",
-   "geofence_sq_mi": 50.0,
-   "geofence_km2": 129.5,
+   "geofence_sq_mi": 78.0,
+   "geofence_km2": 202.0,
    "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
    "population_covered": 249823,
    "population_date": "2026-10-27",
@@ -6101,8 +6533,8 @@
    "driverless_launch_date": "2026-09-01",
    "paid_launch_date": "2026-09-01",
    "status": "live",
-   "geofence_sq_mi": 46.0,
-   "geofence_km2": 119.1,
+   "geofence_sq_mi": 83.0,
+   "geofence_km2": 215.0,
    "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
    "population_covered": 551222,
    "population_date": "2026-10-27",
@@ -6129,10 +6561,10 @@
    "driverless_launch_date": "2026-01-22",
    "paid_launch_date": "2025-06-22",
    "status": "live",
-   "geofence_sq_mi": 272.0,
-   "geofence_km2": 704.5,
+   "geofence_sq_mi": 435.0,
+   "geofence_km2": 1126.6,
    "source_url": "https://www.robotaxistats.com/services/tesla/",
-   "notes": "Paid service from 22 Jun 2025 with passenger-seat safety monitor; no monitor from 22 Jan 2026. Area 272 sq mi per robotracker.",
+   "notes": "Paid service from 22 Jun 2025 with passenger-seat safety monitor; no monitor from 22 Jan 2026. Area 435 sq mi per robotracker (9 Nov 2026), up from 272.",
    "population_covered": 988287,
    "population_date": "2026-11-09",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
@@ -6145,9 +6577,11 @@
    "driverless_launch_date": "2026-04-18",
    "paid_launch_date": "2026-04-18",
    "status": "live",
+   "geofence_sq_mi": 149.0,
+   "geofence_km2": 385.9,
    "source_url": "https://www.robotaxistats.com/services/tesla/",
-   "population_covered": 381077,
-   "population_date": "2026-09-15",
+   "population_covered": 714257,
+   "population_date": "2026-11-25",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {
@@ -6171,9 +6605,11 @@
    "driverless_launch_date": "2026-07-03",
    "paid_launch_date": "2026-07-03",
    "status": "live",
+   "geofence_sq_mi": 59.0,
+   "geofence_km2": 152.8,
    "source_url": "https://www.robotaxistats.com/services/tesla/",
-   "population_covered": 175715,
-   "population_date": "2026-09-15",
+   "population_covered": 528277,
+   "population_date": "2026-11-16",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {
@@ -6210,6 +6646,8 @@
    "driverless_launch_date": "2026-11-02",
    "paid_launch_date": "2026-11-02",
    "status": "live",
+   "geofence_sq_mi": 143.0,
+   "geofence_km2": 370.4,
    "source_url": "https://www.notateslaapp.com/news/4932/tesla-expands-robotaxi-service-launches-unsupervised-rides-in-fort-worth",
    "population_covered": 453812,
    "population_date": "2026-11-02",
@@ -6244,8 +6682,13 @@
    "market": "San Antonio",
    "city": "San Antonio",
    "country": "US",
-   "status": "coming soon",
-   "source_url": "https://www.robotaxistats.com/services/tesla/",
+   "driverless_launch_date": "2026-11-09",
+   "paid_launch_date": "2026-11-09",
+   "status": "live",
+   "geofence_sq_mi": 273.0,
+   "geofence_km2": 707.1,
+   "source_url": "https://www.tesla.com/robotaxi",
+   "notes": "Unsupervised (no in-car monitor) public rides from 5am CT 9 Nov 2026; Tesla site lists it among live autonomous cities. Launch area 273 sq mi per robotracker.",
    "population_covered": 1032190,
    "population_date": "2026-11-09",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
@@ -6277,8 +6720,8 @@
    "country": "US",
    "status": "testing / early riders",
    "source_url": "https://www.robotaxistats.com/services/zoox/",
-   "population_covered": 357744,
-   "population_date": "2026-09-15",
+   "population_covered": 823195,
+   "population_date": "2026-12-01",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {

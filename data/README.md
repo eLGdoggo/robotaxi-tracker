@@ -73,3 +73,15 @@ Then run `python3 scripts/build_data.py`.
 - Waymo Los Angeles: company-stated 210 sq mi after South Bay expansion (3 Nov 2026).
 
 Population raw snapshots (read 13 Nov 2026): `raw/rtt_population_coverage.json` (https://robotaxitracker.com/data/population-coverage.json) and `raw/rt_pop_hist.json` (robotracker.app leaderboard population chart).
+
+## Weekly refresh 2 Dec 2026
+- Texas DMV registrations (via robotaxistats / EVwire / Robotaxi Tracker): Tesla 1,841 as of 27 Nov 2026 PT; Waymo 1,458 as of 1 Dec 2026 PT. Registrations are authorisations, not cars in service. Tesla has now overtaken Waymo on the Texas roster (it led 1,306–1,321 on 16 Nov).
+- Tesla San Antonio: unsupervised public launches 9 Nov 2026 5am CT (Tesla site lists it among live autonomous cities; earlier TechCrunch launch-day note had been unsure about monitors). markets_count moves from 7 to 8. Launch geofence 273 sq mi (robotracker land area).
+- robotracker.app land area (leaderboard, read 2 Dec 2026): Waymo 1,809.9 sq mi from 27 Oct (was 1,593.8 on 14 Oct); Tesla 434.9 on 9 Nov (Austin expansion), 515.9 on 19 Nov (Dallas became active after Cybercab launch) and 583.4 on 25 Nov (Dallas expansion to 149). Tesla city rows: Austin 435 (9 Nov), San Antonio 273 (9 Nov), Miami 59 (16 Nov), Dallas 149 (25 Nov). Waymo city rows for 27 Oct updated to the same-day expansions (LA 213, Orlando 118, SF 346, San Diego 83, Nashville 78).
+- robotracker population (same rules): Tesla 1,324,830 on 19 Nov and 1,655,242 on 25 Nov. Waymo company-wide population was already 10,782,349 on 27 Oct (unchanged).
+- Robotaxi Tracker population-coverage.json refreshed (generated 1 Dec 2026 16:27 UTC): new Tesla Dallas, Miami and other city rows, plus Zoox test-area boundaries; published-area totals rebuild from the file.
+- Waymo US fleet 4,488 from NHTSA Part 573 campaign 26E086, submitted 19 Nov 2026 (recall population of driverless-capable 5th/6th-gen ADS).
+- WeRide robotaxi fleet more than 2,300 as of 31 Oct 2026 (Q3 results, 20 Nov). Robotaxi revenue “exceeded RMB100 million” is only a lower bound, so it was not stored; company FX was RMB6.7045 per US$1 (Fed H.10, 30 Sep 2026).
+- Zoox CEO “about 150” robotaxis (WSJ Tech Live, 4 Nov 2026, via Driverless.news).
+- NHTSA SGO ADS file replaced with the 16 Nov 2026 release (reports received through 15 Oct). Q3 counts rise (Tesla 12→19, Waymo 178→319, Zoox 15→29); Q4 2026 is present but incomplete (Waymo 17, Zoox 1, no Tesla October reports yet).
+- Not added: Tesla.com/robotaxi live counter (6,591,312 “Miles Driven Autonomously” on 2 Dec 2026) still does not say unsupervised-only, and the official safety-report figure remains 3.1M through 18 Oct. Baidu’s “more than 390 million autonomous km” as of 31 Oct is not broken out as fully driverless (Q2 still had a 240 million fully driverless subset). Waymo’s 17 Nov “over half a million trips each week” restates the existing 500,000 floor. Waymo freeway rides remain paused nationwide (news, not a chart point).
