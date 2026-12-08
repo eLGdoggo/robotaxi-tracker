@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02",
+ "generated_at": "2026-12-09",
  "chart_config": [
   {
    "metric": "accidents_per_million_driverless_miles",
@@ -209,7 +209,7 @@
    "series": [
     "Texas"
    ],
-   "max_points_per_series": 10,
+   "max_points_per_series": 11,
    "publish": false
   },
   {
@@ -218,7 +218,7 @@
    "series": [
     "Texas"
    ],
-   "max_points_per_series": 3,
+   "max_points_per_series": 4,
    "publish": false
   },
   {
@@ -260,7 +260,7 @@
     "Miami",
     "Tampa"
    ],
-   "max_points_per_series": 7,
+   "max_points_per_series": 8,
    "publish": true
   },
   {
@@ -268,9 +268,14 @@
    "group": "breakdown:Waymo",
    "series": [
     "Austin",
+    "Dallas",
+    "Houston",
     "Los Angeles",
+    "Miami",
+    "Orlando",
     "Phoenix",
-    "San Francisco Bay Area"
+    "San Francisco Bay Area",
+    "Tampa"
    ],
    "max_points_per_series": 3,
    "publish": true
@@ -435,7 +440,7 @@
     "San Antonio",
     "Tampa"
    ],
-   "max_points_per_series": 3,
+   "max_points_per_series": 4,
    "publish": true
   },
   {
@@ -483,7 +488,7 @@
     "Waymo",
     "Zoox"
    ],
-   "max_points_per_series": 8,
+   "max_points_per_series": 10,
    "publish": true
   },
   {
@@ -2956,6 +2961,19 @@
    "notes": "Registered, not necessarily in service; statewide Texas. As of 27 Nov 2026 PT (EVwire check 27 Nov 2026 08:41 UTC). Mix includes unlabeled new VINs; not a count of cars in paid service."
   },
   {
+   "date": "2026-12-02",
+   "operator": "Tesla",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 1958.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via Robotaxi Tracker)",
+   "source_url": "https://robotaxitracker.com/permits/texas",
+   "notes": "Registered, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 2 Dec 2026: roster moved 1,841 to 1,958 that day. Split on the permits page read 8 Dec 2026: Cybercab 1,224 + Model Y 734. Not a count of cars in paid service."
+  },
+  {
    "date": "2026-10-29",
    "operator": "Waymo",
    "market": "Texas",
@@ -2993,6 +3011,19 @@
    "source_name": "Texas DMV automated vehicle registry (via robotaxistats / Robotaxi Tracker)",
    "source_url": "https://www.robotaxistats.com/",
    "notes": "Authorized to run driverless, not necessarily in service; statewide Texas. As of 1 Dec 2026 PT."
+  },
+  {
+   "date": "2026-12-07",
+   "operator": "Waymo",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 1531.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via Robotaxi Tracker)",
+   "source_url": "https://robotaxitracker.com/permits/texas",
+   "notes": "Authorized to run driverless, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 7 Dec 2026: roster moved 1,530 to 1,531. Permits page still 1,531 when read 8 Dec 2026."
   },
   {
    "date": "2025-11-25",
@@ -3281,6 +3312,19 @@
    "notes": "Austin expansion 9 Nov 2026, 272 to 435 sq mi land area. Advertised-polygon traces are higher (~427)."
   },
   {
+   "date": "2026-12-02",
+   "operator": "Tesla",
+   "market": "Austin",
+   "metric": "geofence_area_sq_mi",
+   "value": 683.0,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app (land area)",
+   "source_url": "https://robotracker.app/updates",
+   "notes": "Austin expansion 2 Dec 2026, 435 to 683 sq mi land area. Robotaxi Tracker advertised-polygon trace is 690.1 sq mi the same day; not used here so this city series stays on robotracker land area."
+  },
+  {
    "date": "2026-08-31",
    "operator": "Tesla",
    "market": "Dallas",
@@ -3383,6 +3427,19 @@
    "source_name": "robotracker.app (land area)",
    "source_url": "https://robotracker.app/updates",
    "notes": "Miami testing-classified area expanded 16 Nov 2026, 30 to 59 sq mi land area."
+  },
+  {
+   "date": "2026-12-07",
+   "operator": "Tesla",
+   "market": "Miami",
+   "metric": "geofence_area_sq_mi",
+   "value": 124.6,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker advertised service boundary (population-coverage.json)",
+   "source_url": "https://robotaxitracker.com/news/tesla-robotaxi-expands-miami-to-miami-beach",
+   "notes": "Advertised app boundary 124.55 sq mi, stored as 124.6. Prior Miami point 16 Nov is robotracker land area 59 (Robotaxi Tracker same-day advertised 59.2). robotracker.app updates, read 8 Dec 2026, had not yet recorded this 7 Dec expansion. Miami remains testing-classified on the robotracker leaderboard."
   },
   {
    "date": "2026-08-31",
@@ -3502,6 +3559,19 @@
    "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
+   "date": "2026-12-02",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "geofence_area_sq_mi",
+   "value": 831.9,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard history",
+   "source_url": "https://robotracker.app/leaderboard",
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
+  },
+  {
    "date": "2026-10-27",
    "operator": "Waymo",
    "market": "Atlanta",
@@ -3554,6 +3624,19 @@
    "notes": "Third-party measurement; companies rarely publish per-city area."
   },
   {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Dallas",
+   "metric": "geofence_area_sq_mi",
+   "value": 89.6,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker advertised service boundary (population-coverage.json)",
+   "source_url": "https://robotaxitracker.com/updates",
+   "notes": "Advertised boundary 89.59 sq mi on 8 Dec 2026, stored as 89.6; prior Robotaxi Tracker point 47.8. WFAA 8 Dec 2026 says Waymo is adding 35 sq mi and the new Dallas area will span 85 sq mi (company news release). robotracker land-area city table, last updated 3 Dec 2026, still shows Dallas 48."
+  },
+  {
    "date": "2026-10-27",
    "operator": "Waymo",
    "market": "Houston",
@@ -3565,6 +3648,19 @@
    "source_name": "robotracker.app (land area, measured from maps)",
    "source_url": "https://robotracker.app/operators/2",
    "notes": "Third-party measurement; companies rarely publish per-city area."
+  },
+  {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Houston",
+   "metric": "geofence_area_sq_mi",
+   "value": 69.5,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker advertised service boundary (population-coverage.json)",
+   "source_url": "https://robotaxitracker.com/updates",
+   "notes": "Advertised boundary 69.45 sq mi on 8 Dec 2026, stored as 69.5; prior Robotaxi Tracker point 49.1. robotracker land area still 49 as of its 3 Dec 2026 leaderboard update."
   },
   {
    "date": "2025-06-18",
@@ -3606,6 +3702,19 @@
    "notes": "Third-party measurement; companies rarely publish per-city area."
   },
   {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Miami",
+   "metric": "geofence_area_sq_mi",
+   "value": 216.8,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker advertised service boundary (population-coverage.json)",
+   "source_url": "https://robotaxitracker.com/updates",
+   "notes": "Advertised boundary 216.76 sq mi on 8 Dec 2026, stored as 216.8; prior Robotaxi Tracker point 145.0. The stored 27 Oct point is robotracker land area 154, so part of the step is a change of basis."
+  },
+  {
    "date": "2026-10-27",
    "operator": "Waymo",
    "market": "Nashville",
@@ -3630,6 +3739,19 @@
    "source_name": "robotracker.app (land area, measured from maps)",
    "source_url": "https://robotracker.app/operators/2",
    "notes": "Third-party measurement; companies rarely publish per-city area."
+  },
+  {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Orlando",
+   "metric": "geofence_area_sq_mi",
+   "value": 170.3,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker advertised service boundary (population-coverage.json)",
+   "source_url": "https://robotaxitracker.com/updates",
+   "notes": "Advertised boundary 170.34 sq mi on 8 Dec 2026 (later same-day re-record), stored as 170.3; prior Robotaxi Tracker point 109.4. The stored 27 Oct point is robotracker land area 118, so part of the step is a change of basis."
   },
   {
    "date": "2022-10-01",
@@ -3734,6 +3856,19 @@
    "source_name": "robotracker.app (land area, measured from maps)",
    "source_url": "https://robotracker.app/operators/2",
    "notes": "Third-party measurement; companies rarely publish per-city area."
+  },
+  {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Tampa",
+   "metric": "geofence_area_sq_mi",
+   "value": 91.2,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker advertised service boundary (population-coverage.json)",
+   "source_url": "https://robotaxitracker.com/updates",
+   "notes": "Advertised boundary 91.23 sq mi on 8 Dec 2026, stored as 91.2; prior Robotaxi Tracker point 45.2. Waymo blog 8 Dec 2026 says Tampa is nearly doubling. robotracker land area still 44 as of its 3 Dec 2026 leaderboard update."
   },
   {
    "date": "2020-10-08",
@@ -4913,6 +5048,19 @@
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 442 sq mi."
   },
   {
+   "date": "2026-12-02",
+   "operator": "Tesla",
+   "market": "Austin",
+   "metric": "population_covered",
+   "value": 1558335.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 690 sq mi."
+  },
+  {
    "date": "2026-09-15",
    "operator": "Tesla",
    "market": "Dallas",
@@ -5015,6 +5163,19 @@
    "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
    "source_url": "https://robotaxitracker.com/data/population-coverage.json",
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 59 sq mi."
+  },
+  {
+   "date": "2026-12-07",
+   "operator": "Tesla",
+   "market": "Miami",
+   "metric": "population_covered",
+   "value": 870979.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 125 sq mi."
   },
   {
    "date": "2026-09-15",
@@ -5121,6 +5282,19 @@
    "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla was Austin only until 19 Nov 2026, then Austin+Dallas; other Tesla cities remain testing-classified on the leaderboard even when unsupervised. Same basis as geofence_area_sq_mi."
   },
   {
+   "date": "2026-12-02",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "population_covered",
+   "value": 2225739.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard population history",
+   "source_url": "https://robotracker.app/leaderboard?sort_by=population",
+   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla was Austin only until 19 Nov 2026, then Austin+Dallas; other Tesla cities remain testing-classified on the leaderboard even when unsupervised. Same basis as geofence_area_sq_mi."
+  },
+  {
    "date": "2026-09-15",
    "operator": "Waymo",
    "market": "Atlanta",
@@ -5160,6 +5334,19 @@
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 48 sq mi."
   },
   {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Dallas",
+   "metric": "population_covered",
+   "value": 464874.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 90 sq mi."
+  },
+  {
    "date": "2026-09-15",
    "operator": "Waymo",
    "market": "Denver",
@@ -5184,6 +5371,19 @@
    "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
    "source_url": "https://robotaxitracker.com/data/population-coverage.json",
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 49 sq mi."
+  },
+  {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Houston",
+   "metric": "population_covered",
+   "value": 387112.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 69 sq mi."
   },
   {
    "date": "2026-09-15",
@@ -5251,6 +5451,19 @@
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 145 sq mi."
   },
   {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Miami",
+   "metric": "population_covered",
+   "value": 1457121.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 217 sq mi."
+  },
+  {
    "date": "2026-09-15",
    "operator": "Waymo",
    "market": "Nashville",
@@ -5301,6 +5514,19 @@
    "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
    "source_url": "https://robotaxitracker.com/data/population-coverage.json",
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 109 sq mi."
+  },
+  {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Orlando",
+   "metric": "population_covered",
+   "value": 501887.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 170 sq mi."
   },
   {
    "date": "2026-09-15",
@@ -5431,6 +5657,19 @@
    "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
    "source_url": "https://robotaxitracker.com/data/population-coverage.json",
    "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 45 sq mi."
+  },
+  {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "Tampa",
+   "metric": "population_covered",
+   "value": 415758.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "Robotaxi Tracker population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Residents of 2020 Census blocks whose internal point is inside the published service boundary (Robotaxi Tracker method). Census 2020 counts, not current population; boundaries digitized approximately. Date = when the tracker recorded this boundary, not necessarily when the area changed. Boundary 91 sq mi."
   },
   {
    "date": "2020-10-08",
@@ -6018,6 +6257,32 @@
    "notes": "Sum over 8 published service areas incl. invite-only/early-rider areas: Austin 988,287, Dallas 714,257, Fort Worth 453,812, Houston 1,236,931, Miami 528,277, Orlando 89,099, San Antonio 1,032,190, Tampa 105,554. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
   },
   {
+   "date": "2026-12-02",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "population_covered_published_areas",
+   "value": 5718455.0,
+   "unit": "people",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Sum over 8 published service areas incl. invite-only/early-rider areas: Austin 1,558,335, Dallas 714,257, Fort Worth 453,812, Houston 1,236,931, Miami 528,277, Orlando 89,099, San Antonio 1,032,190, Tampa 105,554. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
+  },
+  {
+   "date": "2026-12-07",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "population_covered_published_areas",
+   "value": 6061157.0,
+   "unit": "people",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Sum over 8 published service areas incl. invite-only/early-rider areas: Austin 1,558,335, Dallas 714,257, Fort Worth 453,812, Houston 1,236,931, Miami 870,979, Orlando 89,099, San Antonio 1,032,190, Tampa 105,554. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
+  },
+  {
    "date": "2026-09-15",
    "operator": "Waymo",
    "market": "all",
@@ -6094,6 +6359,19 @@
    "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
    "source_url": "https://robotaxitracker.com/data/population-coverage.json",
    "notes": "Sum over 15 published service areas incl. invite-only/early-rider areas: Atlanta 510,665, Austin 648,603, Dallas 280,811, Denver 351,867, Houston 302,916, Las Vegas 235,091, Los Angeles 2,527,215, Miami 1,067,744, Nashville 249,823, Orlando 315,805, Phoenix 1,366,689, San Antonio 203,306, San Diego 551,222, San Francisco Bay Area 2,619,269, Tampa 171,531. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
+  },
+  {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "population_covered_published_areas",
+   "value": 12490502.0,
+   "unit": "people",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Sum of Robotaxi Tracker city population coverage (2020 Census blocks)",
+   "source_url": "https://robotaxitracker.com/data/population-coverage.json",
+   "notes": "Sum over 15 published service areas incl. invite-only/early-rider areas: Atlanta 510,665, Austin 648,603, Dallas 464,874, Denver 351,867, Houston 387,112, Las Vegas 235,091, Los Angeles 2,527,215, Miami 1,457,121, Nashville 249,823, Orlando 501,887, Phoenix 1,366,689, San Antonio 203,306, San Diego 551,222, San Francisco Bay Area 2,619,269, Tampa 415,758. Excludes supervised areas (Tesla Bay Area). Areas first recorded 15 Sep 2026, so the series starts then."
   },
   {
    "date": "2026-09-15",
@@ -6415,11 +6693,11 @@
    "driverless_launch_date": "2026-01-22",
    "paid_launch_date": "2026-01-22",
    "status": "live",
-   "geofence_sq_mi": 154.0,
-   "geofence_km2": 398.9,
+   "geofence_sq_mi": 216.8,
+   "geofence_km2": 561.5,
    "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
-   "population_covered": 1067744,
-   "population_date": "2026-09-15",
+   "population_covered": 1457121,
+   "population_date": "2026-12-08",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {
@@ -6430,11 +6708,11 @@
    "driverless_launch_date": "2026-02-24",
    "paid_launch_date": "2026-02-24",
    "status": "live",
-   "geofence_sq_mi": 48.0,
-   "geofence_km2": 124.3,
+   "geofence_sq_mi": 89.6,
+   "geofence_km2": 232.1,
    "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
-   "population_covered": 280811,
-   "population_date": "2026-09-15",
+   "population_covered": 464874,
+   "population_date": "2026-12-08",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {
@@ -6445,11 +6723,11 @@
    "driverless_launch_date": "2026-02-24",
    "paid_launch_date": "2026-02-24",
    "status": "live",
-   "geofence_sq_mi": 49.0,
-   "geofence_km2": 126.9,
+   "geofence_sq_mi": 69.5,
+   "geofence_km2": 180.0,
    "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
-   "population_covered": 302916,
-   "population_date": "2026-09-15",
+   "population_covered": 387112,
+   "population_date": "2026-12-08",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {
@@ -6475,11 +6753,11 @@
    "driverless_launch_date": "2026-02-24",
    "paid_launch_date": "2026-02-24",
    "status": "live",
-   "geofence_sq_mi": 118.0,
-   "geofence_km2": 305.6,
+   "geofence_sq_mi": 170.3,
+   "geofence_km2": 441.1,
    "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
-   "population_covered": 315805,
-   "population_date": "2026-10-27",
+   "population_covered": 501887,
+   "population_date": "2026-12-08",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {
@@ -6518,11 +6796,11 @@
    "driverless_launch_date": "2026-09-01",
    "paid_launch_date": "2026-09-01",
    "status": "live",
-   "geofence_sq_mi": 44.0,
-   "geofence_km2": 114.0,
+   "geofence_sq_mi": 91.2,
+   "geofence_km2": 236.2,
    "source_url": "https://support.google.com/waymo/announcements/12766613?hl=en",
-   "population_covered": 171531,
-   "population_date": "2026-10-17",
+   "population_covered": 415758,
+   "population_date": "2026-12-08",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {
@@ -6561,12 +6839,12 @@
    "driverless_launch_date": "2026-01-22",
    "paid_launch_date": "2025-06-22",
    "status": "live",
-   "geofence_sq_mi": 435.0,
-   "geofence_km2": 1126.6,
+   "geofence_sq_mi": 683.0,
+   "geofence_km2": 1769.0,
    "source_url": "https://www.robotaxistats.com/services/tesla/",
    "notes": "Paid service from 22 Jun 2025 with passenger-seat safety monitor; no monitor from 22 Jan 2026. Area 435 sq mi per robotracker (9 Nov 2026), up from 272.",
-   "population_covered": 988287,
-   "population_date": "2026-11-09",
+   "population_covered": 1558335,
+   "population_date": "2026-12-02",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {
@@ -6605,11 +6883,11 @@
    "driverless_launch_date": "2026-07-03",
    "paid_launch_date": "2026-07-03",
    "status": "live",
-   "geofence_sq_mi": 59.0,
-   "geofence_km2": 152.8,
+   "geofence_sq_mi": 124.6,
+   "geofence_km2": 322.7,
    "source_url": "https://www.robotaxistats.com/services/tesla/",
-   "population_covered": 528277,
-   "population_date": "2026-11-16",
+   "population_covered": 870979,
+   "population_date": "2026-12-07",
    "population_source": "https://robotaxitracker.com/data/population-coverage.json"
   },
   {
