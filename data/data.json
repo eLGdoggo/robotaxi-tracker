@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09",
+ "generated_at": "2026-12-16",
  "chart_config": [
   {
    "metric": "accidents_per_million_driverless_miles",
@@ -209,7 +209,7 @@
    "series": [
     "Texas"
    ],
-   "max_points_per_series": 11,
+   "max_points_per_series": 12,
    "publish": false
   },
   {
@@ -218,7 +218,7 @@
    "series": [
     "Texas"
    ],
-   "max_points_per_series": 4,
+   "max_points_per_series": 5,
    "publish": false
   },
   {
@@ -2974,6 +2974,19 @@
    "notes": "Registered, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 2 Dec 2026: roster moved 1,841 to 1,958 that day. Split on the permits page read 8 Dec 2026: Cybercab 1,224 + Model Y 734. Not a count of cars in paid service."
   },
   {
+   "date": "2026-12-15",
+   "operator": "Tesla",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 2295.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via Robotaxi Tracker)",
+   "source_url": "https://robotaxitracker.com/permits/texas",
+   "notes": "Registered, not necessarily in service; statewide Texas. Permits page read 16 Dec 2026 (Sydney): Tesla registered 2,295 (Cybercab authorized 1,561, Model Y 734); prior point 1,958 on 2 Dec. Not a count of cars in paid service."
+  },
+  {
    "date": "2026-10-29",
    "operator": "Waymo",
    "market": "Texas",
@@ -3024,6 +3037,19 @@
    "source_name": "Texas DMV automated vehicle registry (via Robotaxi Tracker)",
    "source_url": "https://robotaxitracker.com/permits/texas",
    "notes": "Authorized to run driverless, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 7 Dec 2026: roster moved 1,530 to 1,531. Permits page still 1,531 when read 8 Dec 2026."
+  },
+  {
+   "date": "2026-12-15",
+   "operator": "Waymo",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 1590.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via Robotaxi Tracker)",
+   "source_url": "https://robotaxitracker.com/permits/texas",
+   "notes": "Authorized to run driverless, not necessarily in service; statewide Texas. Permits page read 16 Dec 2026 (Sydney): Waymo registered 1,590 (Jaguar I-Pace 925, Ojai 665); prior point 1,531 on 7 Dec."
   },
   {
    "date": "2025-11-25",
