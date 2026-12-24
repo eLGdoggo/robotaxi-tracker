@@ -20,13 +20,14 @@ d=d[d['Reporting Entity'].isin(ent)].copy(); d['op']=d['Reporting Entity'].map(e
 d['q']=d.dt.dt.to_period('Q')
 for (op,q),c in d.groupby(['op','q']).size().items():
     note='NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles.'
-    if str(q)=='2026Q4': note+=' Latest quarter incomplete (NHTSA SGO 16 Nov 2026 release: reports received through 15 Oct 2026).'
-    elif str(q)=='2026Q3': note+=' Updated with the 16 Nov 2026 SGO release (reports received through 15 Oct 2026); later-arriving reports may still be added.'
+    if str(q)=='2026Q4': note+=' Latest quarter incomplete (NHTSA SGO 15 Dec 2026 release: incidents through Nov 2026; later-arriving reports may still be added).'
+    elif str(q)=='2026Q3': note+=' Updated with the 15 Dec 2026 SGO release.'
     add(q.end_time.strftime('%Y-%m-%d'),op,'all','crash_reports_count',c,'reports/quarter','regulator','reported','NHTSA SGO 2021-01 ADS incident reports',SGOA if q.year<2025 or (q.year==2025 and q.quarter<=2) else SGO,note)
 # ---- 2. Waymo rider-only cumulative miles (hub releases)
-wm={'2024-06-30':22.2,'2024-07-31':25.3,'2024-09-30':33.1,'2024-12-31':50.1,'2025-03-31':71.6,'2025-06-30':96.0,'2025-09-30':127.2,'2025-12-31':170.7,'2026-03-31':220.6,'2026-06-30':271.3}
+HUB1S='https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv'
+wm={'2024-06-30':22.2,'2024-07-31':25.3,'2024-09-30':33.1,'2024-12-31':50.1,'2025-03-31':71.6,'2025-06-30':96.0,'2025-09-30':127.2,'2025-12-31':170.7,'2026-03-31':220.6,'2026-06-30':271.3,'2026-09-30':339.098}
 for k,v in wm.items():
-    add(k,'Waymo','all','cumulative_driverless_miles',v*1e6,'miles','company','company-stated','Waymo Safety Impact hub (via robotaxistats release table)',HUB if k=='2026-06-30' else RTS,'Rider-only (no human driver) miles, ride-hail cities. Pre-Dec-2025 values are sums of location rows; coverage varies by release.')
+    add(k,'Waymo','all','cumulative_driverless_miles',v*1e6,'miles','company','company-stated',('Waymo Safety Impact hub CSV1 (16 Dec 2026 release)' if k=='2026-09-30' else 'Waymo Safety Impact hub (via robotaxistats release table)'),HUB1S if k=='2026-09-30' else (HUB if k=='2026-06-30' else RTS),'Rider-only (no human driver) miles, ride-hail cities. Pre-Dec-2025 values are sums of location rows; coverage varies by release.')
 add('2023-10-31','Waymo','all','cumulative_driverless_miles',7.1e6,'miles','company','company-stated','Kusano et al. 2024 (7.1M RO miles), cited on Waymo hub',HUB,'Peer-reviewed paper; through Oct 2023.')
 add('2026-02-12','Waymo','all','cumulative_driverless_miles',200e6,'miles','company','company-stated','Waymo blog (nearly 200M fully autonomous miles)','https://waymo.com/blog/2026/02/ro-on-6th-gen-waymo-driver/','"nearly"; fully autonomous public-road miles.')
 c1=pd.read_csv(R+'w_csv1.csv')
@@ -54,7 +55,7 @@ w2=w2[w2['Is NHTSA Reportable In-Transport']==True]
 ends=sorted(wm)
 for k in ends:
     ym=int(k[:4]+k[5:7]); c=(w2.ym<=ym).sum()
-    add(k,'Waymo','all','accidents_per_million_driverless_miles',round(c/wm[k],3),'crashes per M mi (cumulative)','derived','derived [E]','Waymo hub CSV2 (Jun-2026 release) crash list / hub RO miles',HUB2,f'Cumulative in-transport RO crashes (any severity, any fault) {c} / {wm[k]}M RO miles. Crash list from latest release applied to earlier mileage totals; mileage coverage varied by release.')
+    add(k,'Waymo','all','accidents_per_million_driverless_miles',round(c/wm[k],3),'crashes per M mi (cumulative)','derived','derived [E]',('Waymo hub CSV2 (Sep-2026 release, 16 Dec 2026) crash list / hub RO miles' if k=='2026-09-30' else 'Waymo hub CSV2 (Jun-2026 release) crash list / hub RO miles'),HUB2,f'Cumulative in-transport RO crashes (any severity, any fault) {c} / {wm[k]}M RO miles. Crash list from latest release applied to earlier mileage totals; mileage coverage varied by release.')
 for i in range(1,len(ends)):
     a0,a1=ends[i-1],ends[i]
     if a0[5:7] not in('03','06','09','12') or a1[5:7] not in('03','06','09','12'): continue
@@ -356,8 +357,52 @@ add('2026-11-09','Tesla','San Antonio','geofence_area_sq_mi',273,'sq mi','third-
 add('2026-11-16','Tesla','Miami','geofence_area_sq_mi',59,'sq mi','third-party','analyst estimate','robotracker.app (land area)','https://robotracker.app/updates','Miami testing-classified area expanded 16 Nov 2026, 30 to 59 sq mi land area.')
 add('2026-11-25','Tesla','Dallas','geofence_area_sq_mi',149,'sq mi','third-party','analyst estimate','robotracker.app (land area)','https://robotracker.app/updates','Dallas became robotracker-active on 19 Nov 2026 (Cybercab public rides, 81 sq mi) and expanded to 149 sq mi on 25 Nov.')
 add('2026-11-19','Waymo','all','fleet_size',4488,'vehicles','regulator','reported','NHTSA Part 573 recall population (campaign 26E086)','https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf','Total number of potentially involved: 4,488 fifth- and sixth-generation ADS capable of driverless operation. Submitted 19 Nov 2026. Recall population, not a count of cars in paid service. Waymo owns all potentially affected vehicles. Same basis as the May and June 2026 recall-population points.')
+
+# ---- Waymo Safety Impact hub, 16 Dec 2026 release (data through Sep 2026)
+HUBRN='https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/Waymo_Safety_Impact_Data_Hub_Release_Notes_20261216.pdf'
+HUB1S='https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv'
+HUB3S='https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV3%20-%20Collision%20Counts%20and%20Comparison%20to%20Benchmarks%20202009-202609-2022benchmark.csv'
+c1s=pd.read_csv(R+'w_csv1_sep2026.csv')
+cmap={'Maricopa':'Phoenix','San Francisco Bay Area':'San Francisco Bay Area','Los Angeles':'Los Angeles','Travis':'Austin','Atlanta Area':'Atlanta','Miami-Dade':'Miami','Dallas':'Dallas','Harris':'Houston','Orange':'Orlando','Davidson':'Nashville','Bexar':'San Antonio'}
+for _,r in c1s.iterrows():
+    m=cmap.get(r['County Name'])
+    if not m or r['Waymo RO Miles (Millions)']<=0: continue
+    add('2026-09-30','Waymo',m,'cumulative_driverless_miles',round(r['Waymo RO Miles (Millions)']*1e6),'miles','company','company-stated','Waymo Safety Impact hub CSV1 (16 Dec 2026 release)',HUB1S,'Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio.')
+c3s=pd.read_csv(R+'w_csv3_sep2026.csv')
+_inj=c3s[(c3s['Outcome']=='Any Injury')&(c3s['County Name']=='All Locations (mileage blended)')&(c3s['Grouping Type']=='All Crashes')&(c3s['Conflict Partner Type Group']=='All Crashes')]
+_wr=round(float(_inj['Waymo IPMM'].iloc[0]),3)
+_bm=round(float(_inj[_inj['Benchmark Comparison']=='Any-injury-reported']['Benchmark IPMM'].iloc[0]),3)
+add('2026-09-30','Waymo','all','injury_crashes_per_million_miles',_wr,'crashes per M mi','company','company-stated','Waymo Safety Impact hub CSV3 (16 Dec 2026 release)',HUB3S,f'Any-injury-reported crashes, RO, all locations through Sep 2026: {int(_inj["Waymo Count"].iloc[0])} crashes / 339.098M RO miles. Release notes: {HUBRN}')
+add('2026-09-30','Waymo','all','injury_crashes_per_million_miles_human_benchmark',_bm,'crashes per M mi','company','company-stated','Waymo Safety Impact hub CSV3 (16 Dec 2026 release)',HUB3S,'Human benchmark, Any-injury-reported comparison (same basis as the stored Jun 2026 benchmark of 3.77), all locations through Sep 2026.')
+
+# ---- weekly refresh 23 Dec 2026 (run 24 Dec 2026, Sydney)
+RTU='https://robotaxitracker.com/updates'
+TXEV='https://tracker.evwire.com/charts/operators'
+add('2026-12-18','Tesla','Texas','fleet_size_registrations',2446,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via Robotaxi Tracker changelog)',RTU,'Registered, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 18 Dec 2026: two additions that day, 2,295 to 2,347 (+52) and 2,347 to 2,446 (+99); end-of-day total stored. Prior point 2,295 on 15 Dec. Not a count of cars in paid service.')
+add('2026-12-23','Tesla','Texas','fleet_size_registrations',2862,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via EVwire Robotaxi Tracker / Drive Tesla)',TXEV,'Registered, not necessarily in service; statewide Texas. +416 on 23 Dec 2026, all 2027 model-year Cybercabs. Split per Drive Tesla (VIN-based): Cybercab 2,128 + Model Y 734. EVwire check 23 Dec 2026 5:44 PM CT = 24 Dec 10:44 AM Sydney. Prior point 2,446 on 18 Dec.')
+add('2026-12-16','Waymo','Texas','fleet_size_registrations',1608,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via Robotaxi Tracker changelog)',RTU,'Authorized to run driverless, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 16 Dec 2026: 1,590 to 1,608 (+18).')
+add('2026-12-20','Waymo','Texas','fleet_size_registrations',1612,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via Robotaxi Tracker changelog)',RTU,'Authorized to run driverless, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 20 Dec 2026: 1,608 to 1,612 (+4).')
+add('2026-12-23','Waymo','Texas','fleet_size_registrations',1615,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via EVwire Robotaxi Tracker / Drive Tesla)',TXEV,'Authorized to run driverless, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 23 Dec 2026: 1,612 to 1,615 (+3). Split per Drive Tesla: Jaguar I-Pace 936 + Zeekr RT (Ojai) 679. EVwire check 23 Dec 2026 5:44 PM CT.')
+WYIR='https://waymo.com/blog/2026/12/2026-year-in-review/'
+add('2026-12-22','Waymo','all','cumulative_driverless_miles',420e6,'miles','company','company-stated','Waymo blog, 2026 year in review (22 Dec 2026)',WYIR,'"lifetime mileage to over 420 million fully autonomous miles" (lower bound). Note: the 28 Oct 2026 point (more than 300M) is also a lower bound and sits below the hub figure of 339.1M rider-only miles through 30 Sep 2026.')
+add('2026-12-22','Waymo','all','paid_rides_per_week',925000,'rides/week','company','company-stated','Waymo blog, 2026 year in review (22 Dec 2026)',WYIR,'"last week, provided more than 925,000 rides" (lower bound). Prior point 500,000 (late Mar 2026).')
+add('2026-12-22','Waymo','all','fleet_size',7000,'vehicles','company','company-stated','Waymo blog, 2026 year in review (22 Dec 2026)',WYIR,'"grew our fleet to over 7,000 vehicles" (lower bound). Waymo does not say what the count includes (e.g. cars built but not yet in service or test vehicles). Prior point 4,488 was an NHTSA recall population (19 Nov 2026), a different basis.')
+
+# ---- weekly refresh 9 Dec 2026
+add('2026-12-02','Tesla','Texas','fleet_size_registrations',1958,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via Robotaxi Tracker)','https://robotaxitracker.com/permits/texas','Registered, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 2 Dec 2026: roster moved 1,841 to 1,958 that day. Split on the permits page read 8 Dec 2026: Cybercab 1,224 + Model Y 734. Not a count of cars in paid service.')
+add('2026-12-07','Waymo','Texas','fleet_size_registrations',1531,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via Robotaxi Tracker)','https://robotaxitracker.com/permits/texas','Authorized to run driverless, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 7 Dec 2026: roster moved 1,530 to 1,531. Permits page still 1,531 when read 8 Dec 2026.')
+add('2026-12-15','Tesla','Texas','fleet_size_registrations',2295,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via Robotaxi Tracker)','https://robotaxitracker.com/permits/texas','Registered, not necessarily in service; statewide Texas. Permits page read 16 Dec 2026 (Sydney): Tesla registered 2,295 (Cybercab authorized 1,561, Model Y 734); prior point 1,958 on 2 Dec. Not a count of cars in paid service.')
+add('2026-12-15','Waymo','Texas','fleet_size_registrations',1590,'vehicles','regulator','reported','Texas DMV automated vehicle registry (via Robotaxi Tracker)','https://robotaxitracker.com/permits/texas','Authorized to run driverless, not necessarily in service; statewide Texas. Permits page read 16 Dec 2026 (Sydney): Waymo registered 1,590 (Jaguar I-Pace 925, Ojai 665); prior point 1,531 on 7 Dec.')
+add('2026-12-02','Tesla','Austin','geofence_area_sq_mi',683,'sq mi','third-party','analyst estimate','robotracker.app (land area)','https://robotracker.app/updates','Austin expansion 2 Dec 2026, 435 to 683 sq mi land area. Robotaxi Tracker advertised-polygon trace is 690.1 sq mi the same day; not used here so this city series stays on robotracker land area.')
+add('2026-12-07','Tesla','Miami','geofence_area_sq_mi',124.6,'sq mi','third-party','analyst estimate','Robotaxi Tracker advertised service boundary (population-coverage.json)','https://robotaxitracker.com/news/tesla-robotaxi-expands-miami-to-miami-beach','Advertised app boundary 124.55 sq mi, stored as 124.6. Prior Miami point 16 Nov is robotracker land area 59 (Robotaxi Tracker same-day advertised 59.2). robotracker.app updates, read 8 Dec 2026, had not yet recorded this 7 Dec expansion. Miami remains testing-classified on the robotracker leaderboard.')
+add('2026-12-08','Waymo','Dallas','geofence_area_sq_mi',89.6,'sq mi','third-party','analyst estimate','Robotaxi Tracker advertised service boundary (population-coverage.json)','https://robotaxitracker.com/updates','Advertised boundary 89.59 sq mi on 8 Dec 2026, stored as 89.6; prior Robotaxi Tracker point 47.8. WFAA 8 Dec 2026 says Waymo is adding 35 sq mi and the new Dallas area will span 85 sq mi (company news release). robotracker land-area city table, last updated 3 Dec 2026, still shows Dallas 48.')
+add('2026-12-08','Waymo','Houston','geofence_area_sq_mi',69.5,'sq mi','third-party','analyst estimate','Robotaxi Tracker advertised service boundary (population-coverage.json)','https://robotaxitracker.com/updates','Advertised boundary 69.45 sq mi on 8 Dec 2026, stored as 69.5; prior Robotaxi Tracker point 49.1. robotracker land area still 49 as of its 3 Dec 2026 leaderboard update.')
+add('2026-12-08','Waymo','Miami','geofence_area_sq_mi',216.8,'sq mi','third-party','analyst estimate','Robotaxi Tracker advertised service boundary (population-coverage.json)','https://robotaxitracker.com/updates','Advertised boundary 216.76 sq mi on 8 Dec 2026, stored as 216.8; prior Robotaxi Tracker point 145.0. The stored 27 Oct point is robotracker land area 154, so part of the step is a change of basis.')
+add('2026-12-08','Waymo','Orlando','geofence_area_sq_mi',170.3,'sq mi','third-party','analyst estimate','Robotaxi Tracker advertised service boundary (population-coverage.json)','https://robotaxitracker.com/updates','Advertised boundary 170.34 sq mi on 8 Dec 2026 (later same-day re-record), stored as 170.3; prior Robotaxi Tracker point 109.4. The stored 27 Oct point is robotracker land area 118, so part of the step is a change of basis.')
+add('2026-12-08','Waymo','Tampa','geofence_area_sq_mi',91.2,'sq mi','third-party','analyst estimate','Robotaxi Tracker advertised service boundary (population-coverage.json)','https://robotaxitracker.com/updates','Advertised boundary 91.23 sq mi on 8 Dec 2026, stored as 91.2; prior Robotaxi Tracker point 45.2. Waymo blog 8 Dec 2026 says Tampa is nearly doubling. robotracker land area still 44 as of its 3 Dec 2026 leaderboard update.')
+
 # latest markets.csv geofences (mk tuples keep the 27 Oct snapshot used for that day's metric points)
-_latest_geo={('Tesla','Austin'):435,('Tesla','Dallas'):149,('Tesla','San Antonio'):273,('Tesla','Miami'):59,('Tesla','Fort Worth'):143}
+_latest_geo={('Tesla','Austin'):683,('Tesla','Dallas'):149,('Tesla','San Antonio'):273,('Tesla','Miami'):124.6,('Tesla','Fort Worth'):143,('Waymo','Dallas'):89.6,('Waymo','Houston'):69.5,('Waymo','Miami'):216.8,('Waymo','Orlando'):170.3,('Waymo','Tampa'):91.2}
 for _x in M:
     _sq=_latest_geo.get((_x['operator'],_x['market']))
     if _sq:
@@ -389,7 +434,7 @@ for x in M:
     if k in _pl.index: x['population_covered']=int(_pl.loc[k].value); x['population_date']=_pl.loc[k].date; x['population_source']=_pl.loc[k].source_url
 mdf=pd.DataFrame(M); mdf['population_covered']=mdf['population_covered'].astype('Int64'); mdf.to_csv(O+'markets.csv',index=False)
 clean=lambda recs:[{k:v for k,v in r.items() if v is not None and v==v and v!=''} for r in recs]
-json.dump({'generated_at':'2026-12-02','chart_config':cfg,'metrics':clean(df.to_dict('records')),'markets':[{k:(int(v) if k=='population_covered' else v) for k,v in r.items()} for r in clean(mdf.astype(object).where(mdf.notna(),None).to_dict('records'))]},open(O+'data.json','w'),indent=1)
+json.dump({'generated_at':'2026-12-24','chart_config':cfg,'metrics':clean(df.to_dict('records')),'markets':[{k:(int(v) if k=='population_covered' else v) for k,v in r.items()} for r in clean(mdf.astype(object).where(mdf.notna(),None).to_dict('records'))]},open(O+'data.json','w'),indent=1)
 import shutil
 os.makedirs('/workspace/robotaxi-site/data',exist_ok=True)
 for fn in ['data.json','metrics.csv','markets.csv','README.md']: shutil.copy(O+fn,'/workspace/robotaxi-site/data/'+fn)

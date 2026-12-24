@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16",
+ "generated_at": "2026-12-24",
  "chart_config": [
   {
    "metric": "accidents_per_million_driverless_miles",
@@ -8,7 +8,7 @@
     "Tesla",
     "Waymo"
    ],
-   "max_points_per_series": 10,
+   "max_points_per_series": 11,
    "publish": true
   },
   {
@@ -17,7 +17,7 @@
    "series": [
     "Waymo"
    ],
-   "max_points_per_series": 7,
+   "max_points_per_series": 8,
    "publish": false
   },
   {
@@ -72,7 +72,7 @@
     "Tesla",
     "Waymo"
    ],
-   "max_points_per_series": 13,
+   "max_points_per_series": 15,
    "publish": true
   },
   {
@@ -85,9 +85,15 @@
   {
    "metric": "cumulative_driverless_miles",
    "group": "breakdown:Waymo",
-   "series": [],
-   "max_points_per_series": 1,
-   "publish": false
+   "series": [
+    "Atlanta",
+    "Austin",
+    "Los Angeles",
+    "Phoenix",
+    "San Francisco Bay Area"
+   ],
+   "max_points_per_series": 2,
+   "publish": true
   },
   {
    "metric": "cumulative_rides",
@@ -209,7 +215,7 @@
    "series": [
     "Texas"
    ],
-   "max_points_per_series": 12,
+   "max_points_per_series": 14,
    "publish": false
   },
   {
@@ -218,7 +224,7 @@
    "series": [
     "Texas"
    ],
-   "max_points_per_series": 5,
+   "max_points_per_series": 8,
    "publish": false
   },
   {
@@ -247,7 +253,7 @@
     "Tesla",
     "Waymo"
    ],
-   "max_points_per_series": 27,
+   "max_points_per_series": 28,
    "publish": true
   },
   {
@@ -304,15 +310,19 @@
   {
    "metric": "injury_crashes_per_million_miles",
    "group": "compare",
-   "series": [],
-   "max_points_per_series": 1,
+   "series": [
+    "Waymo"
+   ],
+   "max_points_per_series": 2,
    "publish": false
   },
   {
    "metric": "injury_crashes_per_million_miles_human_benchmark",
    "group": "compare",
-   "series": [],
-   "max_points_per_series": 1,
+   "series": [
+    "Waymo"
+   ],
+   "max_points_per_series": 2,
    "publish": false
   },
   {
@@ -380,7 +390,7 @@
    "series": [
     "Waymo"
    ],
-   "max_points_per_series": 4,
+   "max_points_per_series": 5,
    "publish": false
   },
   {
@@ -406,7 +416,7 @@
     "Tesla",
     "Waymo"
    ],
-   "max_points_per_series": 27,
+   "max_points_per_series": 28,
    "publish": true
   },
   {
@@ -675,6 +685,19 @@
    "notes": "Cumulative in-transport RO crashes (any severity, any fault) 1867 / 271.3M RO miles. Crash list from latest release applied to earlier mileage totals; mileage coverage varied by release."
   },
   {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "accidents_per_million_driverless_miles",
+   "value": 6.337,
+   "unit": "crashes per M mi (cumulative)",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Waymo hub CSV2 (Sep-2026 release, 16 Dec 2026) crash list / hub RO miles",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV2%20-%20Crashes%20with%20SGO%20ID%20and%20Group%20Membership%20202009-202606-2022benchmark.csv",
+   "notes": "Cumulative in-transport RO crashes (any severity, any fault) 2149 / 339.098M RO miles. Crash list from latest release applied to earlier mileage totals; mileage coverage varied by release."
+  },
+  {
    "date": "2024-12-31",
    "operator": "Waymo",
    "market": "all",
@@ -764,6 +787,19 @@
    "source_name": "Waymo hub CSV2 / hub RO miles",
    "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV2%20-%20Crashes%20with%20SGO%20ID%20and%20Group%20Membership%20202009-202606-2022benchmark.csv",
    "notes": "306 in-transport RO crashes / 50.7M RO miles in period 2026-03-31..2026-06-30."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "accidents_per_million_driverless_miles_quarterly",
+   "value": 4.159,
+   "unit": "crashes per M mi (in period)",
+   "source_type": "derived",
+   "confidence": "derived [E]",
+   "source_name": "Waymo hub CSV2 / hub RO miles",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV2%20-%20Crashes%20with%20SGO%20ID%20and%20Group%20Membership%20202009-202606-2022benchmark.csv",
+   "notes": "282 in-transport RO crashes / 67.8M RO miles in period 2026-06-30..2026-09-30."
   },
   {
    "date": "2026-10-23",
@@ -943,7 +979,20 @@
    "confidence": "reported",
    "source_name": "NHTSA SGO 2021-01 ADS incident reports",
    "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
-   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Updated with the 16 Nov 2026 SGO release (reports received through 15 Oct 2026); later-arriving reports may still be added."
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Updated with the 15 Dec 2026 SGO release."
+  },
+  {
+   "date": "2026-12-31",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "crash_reports_count",
+   "value": 23.0,
+   "unit": "reports/quarter",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "NHTSA SGO 2021-01 ADS incident reports",
+   "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter incomplete (NHTSA SGO 15 Dec 2026 release: incidents through Nov 2026; later-arriving reports may still be added)."
   },
   {
    "date": "2021-09-30",
@@ -1210,26 +1259,26 @@
    "operator": "Waymo",
    "market": "all",
    "metric": "crash_reports_count",
-   "value": 319.0,
+   "value": 321.0,
    "unit": "reports/quarter",
    "source_type": "regulator",
    "confidence": "reported",
    "source_name": "NHTSA SGO 2021-01 ADS incident reports",
    "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
-   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Updated with the 16 Nov 2026 SGO release (reports received through 15 Oct 2026); later-arriving reports may still be added."
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Updated with the 15 Dec 2026 SGO release."
   },
   {
    "date": "2026-12-31",
    "operator": "Waymo",
    "market": "all",
    "metric": "crash_reports_count",
-   "value": 17.0,
+   "value": 182.0,
    "unit": "reports/quarter",
    "source_type": "regulator",
    "confidence": "reported",
    "source_name": "NHTSA SGO 2021-01 ADS incident reports",
    "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
-   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter incomplete (NHTSA SGO 16 Nov 2026 release: reports received through 15 Oct 2026)."
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter incomplete (NHTSA SGO 15 Dec 2026 release: incidents through Nov 2026; later-arriving reports may still be added)."
   },
   {
    "date": "2021-09-30",
@@ -1502,20 +1551,20 @@
    "confidence": "reported",
    "source_name": "NHTSA SGO 2021-01 ADS incident reports",
    "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
-   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Updated with the 16 Nov 2026 SGO release (reports received through 15 Oct 2026); later-arriving reports may still be added."
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Updated with the 15 Dec 2026 SGO release."
   },
   {
    "date": "2026-12-31",
    "operator": "Zoox",
    "market": "all",
    "metric": "crash_reports_count",
-   "value": 1.0,
+   "value": 7.0,
    "unit": "reports/quarter",
    "source_type": "regulator",
    "confidence": "reported",
    "source_name": "NHTSA SGO 2021-01 ADS incident reports",
    "source_url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
-   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter incomplete (NHTSA SGO 16 Nov 2026 release: reports received through 15 Oct 2026)."
+   "notes": "NHTSA SGO ADS incident reports by incident month, deduped to latest version. Includes ALL ADS operation (Waymo/Zoox include testing with safety drivers; Tesla includes Jun 2025-Jan 2026 rides with a safety monitor in passenger seat). Not normalised by miles. Latest quarter incomplete (NHTSA SGO 15 Dec 2026 release: incidents through Nov 2026; later-arriving reports may still be added)."
   },
   {
    "date": "2026-03-31",
@@ -1700,6 +1749,19 @@
    "notes": "Rider-only miles through Jun 2026 by location."
   },
   {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "Atlanta",
+   "metric": "cumulative_driverless_miles",
+   "value": 12013000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
+  },
+  {
    "date": "2026-06-30",
    "operator": "Waymo",
    "market": "Austin",
@@ -1711,6 +1773,45 @@
    "source_name": "Waymo Safety Impact hub CSV1",
    "source_url": "https://waymo.com/safety/impact/",
    "notes": "Rider-only miles through Jun 2026 by location."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "Austin",
+   "metric": "cumulative_driverless_miles",
+   "value": 26911000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "Dallas",
+   "metric": "cumulative_driverless_miles",
+   "value": 3551000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "Houston",
+   "metric": "cumulative_driverless_miles",
+   "value": 1957000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
   },
   {
    "date": "2026-06-30",
@@ -1726,6 +1827,58 @@
    "notes": "Rider-only miles through Jun 2026 by location."
   },
   {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "Los Angeles",
+   "metric": "cumulative_driverless_miles",
+   "value": 82461000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "Miami",
+   "metric": "cumulative_driverless_miles",
+   "value": 4017000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "Nashville",
+   "metric": "cumulative_driverless_miles",
+   "value": 2396000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "Orlando",
+   "metric": "cumulative_driverless_miles",
+   "value": 3325000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
+  },
+  {
    "date": "2026-06-30",
    "operator": "Waymo",
    "market": "Phoenix",
@@ -1739,6 +1892,32 @@
    "notes": "Rider-only miles through Jun 2026 by location."
   },
   {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "Phoenix",
+   "metric": "cumulative_driverless_miles",
+   "value": 102126000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "San Antonio",
+   "metric": "cumulative_driverless_miles",
+   "value": 1237000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
+  },
+  {
    "date": "2026-06-30",
    "operator": "Waymo",
    "market": "San Francisco Bay Area",
@@ -1750,6 +1929,19 @@
    "source_name": "Waymo Safety Impact hub CSV1",
    "source_url": "https://waymo.com/safety/impact/",
    "notes": "Rider-only miles through Jun 2026 by location."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "San Francisco Bay Area",
+   "metric": "cumulative_driverless_miles",
+   "value": 99105000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only miles through Sep 2026 by location. Hub release of 16 Dec 2026 added benchmarks for Dallas, Houston, Miami, Nashville, Orlando and San Antonio."
   },
   {
    "date": "2023-10-31",
@@ -1908,6 +2100,19 @@
    "notes": "Rider-only (no human driver) miles, ride-hail cities. Pre-Dec-2025 values are sums of location rows; coverage varies by release."
   },
   {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "cumulative_driverless_miles",
+   "value": 339098000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV1 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202609-2022benchmark.csv",
+   "notes": "Rider-only (no human driver) miles, ride-hail cities. Pre-Dec-2025 values are sums of location rows; coverage varies by release."
+  },
+  {
    "date": "2026-10-28",
    "operator": "Waymo",
    "market": "all",
@@ -1919,6 +2124,19 @@
    "source_name": "Alphabet Q3 2026 remarks (Pichai), via CNBC",
    "source_url": "https://www.cnbc.com/2026/10/28/as-waymo-expands-overseas-it-remains-a-niche-cash-burning-business.html",
    "notes": "\"More than 300 million fully autonomous miles.\""
+  },
+  {
+   "date": "2026-12-22",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "cumulative_driverless_miles",
+   "value": 420000000.0,
+   "unit": "miles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo blog, 2026 year in review (22 Dec 2026)",
+   "source_url": "https://waymo.com/blog/2026/12/2026-year-in-review/",
+   "notes": "\"lifetime mileage to over 420 million fully autonomous miles\" (lower bound). Note: the 28 Oct 2026 point (more than 300M) is also a lower bound and sits below the hub figure of 339.1M rider-only miles through 30 Sep 2026."
   },
   {
    "date": "2026-06-30",
@@ -2753,6 +2971,19 @@
    "notes": "Total number of potentially involved: 4,488 fifth- and sixth-generation ADS capable of driverless operation. Submitted 19 Nov 2026. Recall population, not a count of cars in paid service. Waymo owns all potentially affected vehicles. Same basis as the May and June 2026 recall-population points."
   },
   {
+   "date": "2026-12-22",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "fleet_size",
+   "value": 7000.0,
+   "unit": "vehicles",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo blog, 2026 year in review (22 Dec 2026)",
+   "source_url": "https://waymo.com/blog/2026/12/2026-year-in-review/",
+   "notes": "\"grew our fleet to over 7,000 vehicles\" (lower bound). Waymo does not say what the count includes (e.g. cars built but not yet in service or test vehicles). Prior point 4,488 was an NHTSA recall population (19 Nov 2026), a different basis."
+  },
+  {
    "date": "2026-04-30",
    "operator": "WeRide",
    "market": "all",
@@ -2987,6 +3218,32 @@
    "notes": "Registered, not necessarily in service; statewide Texas. Permits page read 16 Dec 2026 (Sydney): Tesla registered 2,295 (Cybercab authorized 1,561, Model Y 734); prior point 1,958 on 2 Dec. Not a count of cars in paid service."
   },
   {
+   "date": "2026-12-18",
+   "operator": "Tesla",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 2446.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via Robotaxi Tracker changelog)",
+   "source_url": "https://robotaxitracker.com/updates",
+   "notes": "Registered, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 18 Dec 2026: two additions that day, 2,295 to 2,347 (+52) and 2,347 to 2,446 (+99); end-of-day total stored. Prior point 2,295 on 15 Dec. Not a count of cars in paid service."
+  },
+  {
+   "date": "2026-12-23",
+   "operator": "Tesla",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 2862.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via EVwire Robotaxi Tracker / Drive Tesla)",
+   "source_url": "https://tracker.evwire.com/charts/operators",
+   "notes": "Registered, not necessarily in service; statewide Texas. +416 on 23 Dec 2026, all 2027 model-year Cybercabs. Split per Drive Tesla (VIN-based): Cybercab 2,128 + Model Y 734. EVwire check 23 Dec 2026 5:44 PM CT = 24 Dec 10:44 AM Sydney. Prior point 2,446 on 18 Dec."
+  },
+  {
    "date": "2026-10-29",
    "operator": "Waymo",
    "market": "Texas",
@@ -3050,6 +3307,45 @@
    "source_name": "Texas DMV automated vehicle registry (via Robotaxi Tracker)",
    "source_url": "https://robotaxitracker.com/permits/texas",
    "notes": "Authorized to run driverless, not necessarily in service; statewide Texas. Permits page read 16 Dec 2026 (Sydney): Waymo registered 1,590 (Jaguar I-Pace 925, Ojai 665); prior point 1,531 on 7 Dec."
+  },
+  {
+   "date": "2026-12-16",
+   "operator": "Waymo",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 1608.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via Robotaxi Tracker changelog)",
+   "source_url": "https://robotaxitracker.com/updates",
+   "notes": "Authorized to run driverless, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 16 Dec 2026: 1,590 to 1,608 (+18)."
+  },
+  {
+   "date": "2026-12-20",
+   "operator": "Waymo",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 1612.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via Robotaxi Tracker changelog)",
+   "source_url": "https://robotaxitracker.com/updates",
+   "notes": "Authorized to run driverless, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 20 Dec 2026: 1,608 to 1,612 (+4)."
+  },
+  {
+   "date": "2026-12-23",
+   "operator": "Waymo",
+   "market": "Texas",
+   "metric": "fleet_size_registrations",
+   "value": 1615.0,
+   "unit": "vehicles",
+   "source_type": "regulator",
+   "confidence": "reported",
+   "source_name": "Texas DMV automated vehicle registry (via EVwire Robotaxi Tracker / Drive Tesla)",
+   "source_url": "https://tracker.evwire.com/charts/operators",
+   "notes": "Authorized to run driverless, not necessarily in service; statewide Texas. Robotaxi Tracker changelog 23 Dec 2026: 1,612 to 1,615 (+3). Split per Drive Tesla: Jaguar I-Pace 936 + Zeekr RT (Ojai) 679. EVwire check 23 Dec 2026 5:44 PM CT."
   },
   {
    "date": "2025-11-25",
@@ -3590,6 +3886,19 @@
    "market": "all",
    "metric": "geofence_area_sq_mi",
    "value": 831.9,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard history",
+   "source_url": "https://robotracker.app/leaderboard",
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
+  },
+  {
+   "date": "2026-12-11",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "geofence_area_sq_mi",
+   "value": 956.3,
    "unit": "sq mi",
    "source_type": "third-party",
    "confidence": "analyst estimate",
@@ -4248,6 +4557,19 @@
    "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
   },
   {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "geofence_area_sq_mi",
+   "value": 2028.3,
+   "unit": "sq mi",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard history",
+   "source_url": "https://robotracker.app/leaderboard",
+   "notes": "Total fully-public, fully-unsupervised service area (robotracker rules exclude waitlist/rollout and testing-classified cities; Tesla was Austin only until 19 Nov 2026, then Austin+Dallas once Cybercab service met the adequate-fleet rule). Land area only."
+  },
+  {
    "date": "2026-11-03",
    "operator": "Waymo",
    "market": "Los Angeles",
@@ -4300,6 +4622,19 @@
    "notes": "Any-injury-reported crashes, RO, all locations through Jun 2026."
   },
   {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "injury_crashes_per_million_miles",
+   "value": 0.634,
+   "unit": "crashes per M mi",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV3 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV3%20-%20Collision%20Counts%20and%20Comparison%20to%20Benchmarks%20202009-202609-2022benchmark.csv",
+   "notes": "Any-injury-reported crashes, RO, all locations through Sep 2026: 215 crashes / 339.098M RO miles. Release notes: https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/Waymo_Safety_Impact_Data_Hub_Release_Notes_20261216.pdf"
+  },
+  {
    "date": "2026-06-30",
    "operator": "Waymo",
    "market": "all",
@@ -4311,6 +4646,19 @@
    "source_name": "Waymo Safety Impact hub",
    "source_url": "https://waymo.com/safety/impact/",
    "notes": "Human benchmark same areas, 32% underreporting adjustment."
+  },
+  {
+   "date": "2026-09-30",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "injury_crashes_per_million_miles_human_benchmark",
+   "value": 3.995,
+   "unit": "crashes per M mi",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo Safety Impact hub CSV3 (16 Dec 2026 release)",
+   "source_url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV3%20-%20Collision%20Counts%20and%20Comparison%20to%20Benchmarks%20202009-202609-2022benchmark.csv",
+   "notes": "Human benchmark, Any-injury-reported comparison (same basis as the stored Jun 2026 benchmark of 3.77), all locations through Sep 2026."
   },
   {
    "date": "2026-06-30",
@@ -4866,6 +5214,19 @@
    "notes": "Lower bound (\"+\"). Not updated on Q3 2026 call."
   },
   {
+   "date": "2026-12-22",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "paid_rides_per_week",
+   "value": 925000.0,
+   "unit": "rides/week",
+   "source_type": "company",
+   "confidence": "company-stated",
+   "source_name": "Waymo blog, 2026 year in review (22 Dec 2026)",
+   "source_url": "https://waymo.com/blog/2026/12/2026-year-in-review/",
+   "notes": "\"last week, provided more than 925,000 rides\" (lower bound). Prior point 500,000 (late Mar 2026)."
+  },
+  {
    "date": "2024-06-30",
    "operator": "Baidu Apollo Go",
    "market": "all",
@@ -5313,6 +5674,19 @@
    "market": "all",
    "metric": "population_covered",
    "value": 2225739.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard population history",
+   "source_url": "https://robotracker.app/leaderboard?sort_by=population",
+   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Tesla was Austin only until 19 Nov 2026, then Austin+Dallas; other Tesla cities remain testing-classified on the leaderboard even when unsupervised. Same basis as geofence_area_sq_mi."
+  },
+  {
+   "date": "2026-12-11",
+   "operator": "Tesla",
+   "market": "all",
+   "metric": "population_covered",
+   "value": 3083269.0,
    "unit": "people",
    "source_type": "third-party",
    "confidence": "analyst estimate",
@@ -6041,6 +6415,19 @@
    "market": "all",
    "metric": "population_covered",
    "value": 10782349.0,
+   "unit": "people",
+   "source_type": "third-party",
+   "confidence": "analyst estimate",
+   "source_name": "robotracker.app leaderboard population history",
+   "source_url": "https://robotracker.app/leaderboard?sort_by=population",
+   "notes": "Residents inside active service areas that are public with no waitlist, no safety monitor and an adequate fleet (robotracker.app rules). Includes Austin and Atlanta (Uber app); excludes invite-only Denver and Las Vegas. Same basis as geofence_area_sq_mi."
+  },
+  {
+   "date": "2026-12-08",
+   "operator": "Waymo",
+   "market": "all",
+   "metric": "population_covered",
+   "value": 11809004.0,
    "unit": "people",
    "source_type": "third-party",
    "confidence": "analyst estimate",
