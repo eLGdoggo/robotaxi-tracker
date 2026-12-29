@@ -101,3 +101,23 @@ Population raw snapshots (read 13 Nov 2026): `raw/rtt_population_coverage.json` 
 - Waymo 2026 year-in-review blog (22 Dec 2026): over 420M lifetime fully autonomous miles, more than 925,000 rides last week, fleet over 7,000 vehicles (Waymo does not say what the fleet count includes). All lower bounds, company-stated. Still 15 commercial US cities.
 - robotracker.app leaderboard history (read 24 Dec 2026): Waymo company-wide land area 1,809.9 to 2,028.3 sq mi and population 10,782,349 to 11,809,004 on 8 Dec 2026; Tesla 831.9 to 956.3 sq mi and population 2,225,739 to 3,083,269 on 11 Dec 2026 (Miami became active). These were recorded after the 9 Dec read and missed by the 16 Dec refresh.
 - Not added: Tesla safety-report live counter (about 17.6M on 23 Dec) still does not say unsupervised-only. The 28 Oct Waymo "more than 300M" point is a lower bound below the hub's 339.1M through 30 Sep; left as stored. Robotaxi Tracker population-coverage.json could not be re-read (site returned 403 to automated requests); the Robotaxi Tracker updates feed shows no service-area changes after 8 Dec 2026. No new cost-per-mile or fare-per-mile figures. No new Zoox, Pony.ai, Baidu or WeRide operating figures (Zoox only applied for paid SF rides on 18 Dec).
+
+## Weekly refresh 30 Dec 2026
+
+Run 30 Dec 2026 (Sydney). Looked for data published or observed since the 23 Dec refresh.
+
+Added (11 fare rows, all `derived [E]`, USD so no currency conversion): same-trip app quotes posted by Robotaxi Radar on X and compiled by Learn My EV on 28 Dec 2026 (https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber). Per-mile value = quoted fare / the approximate trip distance given ("about X mi"). These are single quotes before tax and fees, not averages.
+- Dallas, 26 Dec, about 3.7 mi: Tesla Model Y $8.13 = $2.20/mi; Tesla Cybercab $7.84 = $2.12/mi; Waymo $8.18 = $2.21/mi.
+- Miami, 16 Dec (about 8 mi): Tesla Model Y $2.22/mi, Waymo $1.54/mi. 17 Dec (about 5 mi): Model Y $2.19/mi, Waymo $3.26/mi. 18 Dec (about 5 mi): Model Y $1.91/mi, Waymo $2.60/mi. The Cybercab $5 Miami promo fares on those trips are not stored.
+- Austin, 8 Dec, about 15 mi: Tesla Model Y $18.29 = $1.22/mi; Cybercab $15.94 = $1.06/mi. A long trip, so per-mile is lower than on a typical 5 mi trip.
+- These rows sit after the quarterly consolidation block in the build, so the Q4 2026 `all` fare headlines (dated 31 Oct) are unchanged.
+
+Checked, nothing new or not added:
+- Texas DMV registrations (EVwire check 29 Dec 2026 4:14 PM CT): Tesla 2,862 and Waymo 1,615, unchanged since 23 Dec; the Robotaxi Tracker changelog shows no updates from 24 to 29 Dec. EVwire shows Zoox at 173 against 127 in the changelog on 18 Dec. That conflicts with the changelog and Zoox registrations aren't tracked, so it's not added. Registrations are not vehicles in service.
+- NHTSA SGO ADS file is still last-modified 15 Dec 2026. No new release.
+- robotracker.app leaderboard was last updated 15 Dec 2026: Waymo 2,028 sq mi, Tesla 956 sq mi. Already stored.
+- Tesla: the robotaxistatus.com/Tesla counter (about 19.9M on 29 Dec) still doesn't say unsupervised-only, so it's not added. Tesla ended the $5 Miami Cybercab fare on 26 Dec. The Miami quotes that day ($6.18-$15) don't give a trip distance, so they're not added.
+- Waymo: Pennsylvania (PennDOT) approved Waymo's deployment application on 29 Dec, limited to selected counties. That isn't a commercial launch, so markets_count stays 15. Bay Area service paused for storms around 24 Dec, which isn't a metric. There's no Safety Impact hub update after 16 Dec.
+- Zoox: co-founder Jesse Levinson (The Deep View, 29 Dec) said "well into the hundreds" of vehicles. That isn't a number, so it's not added. SF waitlist rides have been paused since 24 Dec.
+- Pony.ai, Baidu Apollo Go and WeRide have no new operating figures since their Q3 results.
+- No new cost-per-mile estimates.

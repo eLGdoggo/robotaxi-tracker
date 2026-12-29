@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24",
+ "generated_at": "2026-12-30",
  "chart_config": [
   {
    "metric": "accidents_per_million_driverless_miles",
@@ -150,19 +150,23 @@
    "group": "breakdown:Tesla",
    "series": [
     "Austin",
+    "Dallas",
+    "Miami",
     "San Francisco Bay Area"
    ],
-   "max_points_per_series": 7,
+   "max_points_per_series": 8,
    "publish": true
   },
   {
    "metric": "fare_per_mile_usd",
    "group": "breakdown:Waymo",
    "series": [
+    "Dallas",
+    "Miami",
     "San Francisco Bay Area"
    ],
-   "max_points_per_series": 2,
-   "publish": false
+   "max_points_per_series": 3,
+   "publish": true
   },
   {
    "metric": "fare_per_mile_usd",
@@ -185,8 +189,10 @@
   {
    "metric": "fare_per_mile_usd_cybercab",
    "group": "breakdown:Tesla",
-   "series": [],
-   "max_points_per_series": 1,
+   "series": [
+    "Austin"
+   ],
+   "max_points_per_series": 2,
    "publish": false
   },
   {
@@ -2425,6 +2431,19 @@
    "notes": "Tesla Model Y Robotaxi: Same-route fare / 5-mi assumed trip (route distance not reported). Original: $12.10 per ride. Vehicle: Model Y (main fleet). CNY at 6.6616/USD (ECB 29 Oct 2026) where applicable."
   },
   {
+   "date": "2026-12-08",
+   "operator": "Tesla",
+   "market": "Austin",
+   "metric": "fare_per_mile_usd",
+   "value": 1.22,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Model Y (main fleet): app quote $18.29 / about 15 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
+  },
+  {
    "date": "2026-04-15",
    "operator": "Tesla",
    "market": "Dallas",
@@ -2436,6 +2455,58 @@
    "source_name": "rtp",
    "source_url": "https://robotaxiprice.com/tesla-robotaxi-price/",
    "notes": "Tesla Robotaxi: Fare / reported 2.25-mi trip. Original: $6.15 per 2.25-mi trip. CNY at 6.6616/USD (ECB 29 Oct 2026) where applicable."
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Tesla",
+   "market": "Dallas",
+   "metric": "fare_per_mile_usd",
+   "value": 2.2,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Model Y (main fleet): app quote $8.13 / about 3.7 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
+  },
+  {
+   "date": "2026-12-16",
+   "operator": "Tesla",
+   "market": "Miami",
+   "metric": "fare_per_mile_usd",
+   "value": 2.22,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Model Y (main fleet): app quote $17.74 / about 8 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
+  },
+  {
+   "date": "2026-12-17",
+   "operator": "Tesla",
+   "market": "Miami",
+   "metric": "fare_per_mile_usd",
+   "value": 2.19,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Model Y (main fleet): app quote $10.97 / about 5 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
+  },
+  {
+   "date": "2026-12-18",
+   "operator": "Tesla",
+   "market": "Miami",
+   "metric": "fare_per_mile_usd",
+   "value": 1.91,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Model Y (main fleet): app quote $9.56 / about 5 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
   },
   {
    "date": "2026-01-01",
@@ -2555,6 +2626,19 @@
    "notes": "Waymo: Fare / reported 2.25-mi trip. Original: $13.93 per 2.25-mi trip. CNY at 6.6616/USD (ECB 29 Oct 2026) where applicable."
   },
   {
+   "date": "2026-12-26",
+   "operator": "Waymo",
+   "market": "Dallas",
+   "metric": "fare_per_mile_usd",
+   "value": 2.21,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Waymo: app quote $8.18 / about 3.7 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
+  },
+  {
    "date": "2026-10-13",
    "operator": "Waymo",
    "market": "Las Vegas",
@@ -2566,6 +2650,45 @@
    "source_name": "atlas",
    "source_url": "https://www.robotaxiatlas.com/waymo-price/",
    "notes": "Waymo: Published rate card applied to the same Excalibur basket (2.35 mi; 6.6 min OSRM). Original: $9.49 + $1.23/mi + $0.45/min. CNY at 6.6616/USD (ECB 29 Oct 2026) where applicable."
+  },
+  {
+   "date": "2026-12-16",
+   "operator": "Waymo",
+   "market": "Miami",
+   "metric": "fare_per_mile_usd",
+   "value": 1.54,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Waymo: app quote $12.33 / about 8 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
+  },
+  {
+   "date": "2026-12-17",
+   "operator": "Waymo",
+   "market": "Miami",
+   "metric": "fare_per_mile_usd",
+   "value": 3.26,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Waymo: app quote $16.29 / about 5 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
+  },
+  {
+   "date": "2026-12-18",
+   "operator": "Waymo",
+   "market": "Miami",
+   "metric": "fare_per_mile_usd",
+   "value": 2.6,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Waymo: app quote $13.01 / about 5 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
   },
   {
    "date": "2026-01-01",
@@ -2735,6 +2858,32 @@
    "source_name": "rtp",
    "source_url": "https://robotaxiprice.com/tesla-robotaxi-price/",
    "notes": "Tesla Cybercab: Same-route fare / 5-mi assumed trip (route distance not reported). Original: $7.77 per ride. Vehicle: Cybercab. CNY at 6.6616/USD (ECB 29 Oct 2026) where applicable."
+  },
+  {
+   "date": "2026-12-08",
+   "operator": "Tesla",
+   "market": "Austin",
+   "metric": "fare_per_mile_usd_cybercab",
+   "value": 1.06,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Cybercab: app quote $15.94 / about 15 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Tesla",
+   "market": "Dallas",
+   "metric": "fare_per_mile_usd_cybercab",
+   "value": 2.12,
+   "unit": "USD/mi",
+   "source_type": "media/third-party",
+   "confidence": "derived [E]",
+   "source_name": "Robotaxi Radar same-trip app quotes via Learn My EV (28 Dec 2026)",
+   "source_url": "https://www.learnmyev.com/post/tesla-cybercab-miami-5-dollar-fare-ends-price-vs-waymo-uber",
+   "notes": "Cybercab: app quote $7.84 / about 3.7 mi trip (distance approximate, as reported). Single same-time quote, before tax/fees; USD, no conversion."
   },
   {
    "date": "2025-11-23",
